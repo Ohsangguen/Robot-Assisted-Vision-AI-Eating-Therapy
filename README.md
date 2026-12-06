@@ -6,7 +6,7 @@
 
 **폰 카메라 하나로 저작 횟수와 씹는 힘을 읽는다 — 물리정보 신경망(PINN) 기반 비부착 저작 안전 관리**
 
-[![RESKO 2026 대상](https://img.shields.io/badge/RESKO_2026-%EB%8C%80%EC%83%81-0B4FA8?style=flat-square)](materials/paper/RESKO2026_paper.pdf)
+[![RESKO 2026](https://img.shields.io/badge/RESKO-2026-0B4FA8?style=flat-square)](materials/paper/RESKO2026_paper.pdf)
 [![Poster](https://img.shields.io/badge/Final_Poster-PDF-1E3A8A?style=flat-square)](materials/poster/SBI_final_poster.jpg)
 [![Slides](https://img.shields.io/badge/RESKO_Slides-PDF-1E3A8A?style=flat-square)](materials/presentation/RESKO2026_presentation.pdf)
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
@@ -41,7 +41,7 @@
 
 | 자료 | 파일 |
 |---|---|
-| 🏆 **RESKO 2026** 한국재활복지공학회 제20회 정기학술대회 논문 (논문 세션 **대상**) | [`materials/paper/RESKO2026_paper.pdf`](materials/paper/RESKO2026_paper.pdf) |
+| RESKO 2026 한국재활복지공학회 제20회 정기학술대회 논문 | [`materials/paper/RESKO2026_paper.pdf`](materials/paper/RESKO2026_paper.pdf) |
 | RESKO 2026 발표 자료 (본 발표 + 부록) | [`materials/presentation/RESKO2026_presentation.pdf`](materials/presentation/RESKO2026_presentation.pdf) |
 | 사회혁신 프로젝트 기말 포스터 (수식 포함) | [`materials/poster/SBI_final_poster.jpg`](materials/poster/SBI_final_poster.jpg) |
 | 사회혁신 프로젝트 중간 포스터 | [`materials/poster/SBI_midterm_poster.pdf`](materials/poster/SBI_midterm_poster.pdf) |
@@ -99,18 +99,7 @@ $$
 | 2026.12 중순 | KAIST IRB 승인 예정 |
 | 2027.01 | 전체 장비로 현장 연구 |
 
-## 공개 범위
-
-이 저장소는 연구 소개용이다.
-
-| 공개 | 비공개 |
-|---|---|
-| 연구 문서, 결과 그림, 논문·발표·포스터 | 하악 시뮬레이터 (`jaw_sim`) |
-| 실시간 비전 코드 (`realtime/`): 저작 카운트, 음식 인식, 부피 추정, 목표 횟수 | PINN 구조·학습 코드 (`pinn_train`, 학습 스크립트, Colab 노트북) |
-| 영상 → θ(t) 추출 (`simulation/real_video.py`), 실제 운동 통계 | 학습된 가중치 (v0.4 ~ v0.4.3) |
-| 먹방 영상 2편의 θ(t) (`data/`) | 대상자 영상·측정 기록 |
-
-`realtime/rt_chew.py`는 비공개 PINN 모듈과 가중치가 있어야 저작력까지 계산한다. 연구 협업 문의는 아래 메일로 받는다.
+## 실행
 
 ```bash
 pip install -r requirements.txt
