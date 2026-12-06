@@ -1,0 +1,322 @@
+.item {
+  flex: none;
+}
+.card.card {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  width: 256px;
+  height: 385px;
+  padding: 19px;
+  border-radius: 29px;
+  background: var(--t-how-card, rgba(5, 35, 67, 0.45));
+  color: var(--mealo-trt-text);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  .card.card:hover {
+    background: var(--t-how-card-hover, rgba(5, 35, 67, 0.6));
+    transform: translateY(-4px);
+  }
+  .card.card:hover .image {
+    transform: scale(1.05);
+  }
+}
+.card:focus-visible {
+  outline: 2px solid var(--t-how-focus, var(--mealo-trt-gold));
+  outline-offset: 2px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 23px;
+  padding: 0 10px;
+  border-radius: 100px;
+  background: var(--t-how-chip-bg, rgba(255, 255, 255, 0.16));
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--t-how-chip-fg, #fff);
+}
+.chipNew {
+  background: var(--t-how-new-bg, var(--mealo-trt-gold));
+  color: var(--t-how-new-fg, var(--mealo-trt-navy));
+}
+.rule {
+  display: block;
+  height: 1px;
+  margin-top: 18px;
+  background: var(--t-how-rule, rgba(255, 255, 255, 0.2));
+}
+.title {
+  display: block;
+  margin-top: 19px;
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--mealo-trt-text);
+}
+.sub {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--t-how-sub, rgba(255, 255, 255, 0.71));
+}
+.price {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--t-how-price, rgba(255, 255, 255, 0.9));
+}
+.image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 224px;
+  max-width: 100%;
+  height: 168px;
+  margin: auto auto 0;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.image .imageArt {
+  width: auto;
+  height: 100%;
+}
+
+@media (min-width: 1024px) {
+  .card.card {
+    width: 348px;
+    height: 488px;
+  }
+  .chip {
+    height: 24px;
+    font-size: 13px;
+  }
+  .title {
+    font-size: 28px;
+    line-height: 35px;
+  }
+  .sub,
+  .price {
+    font-size: 13px;
+    line-height: 18.2px;
+    letter-spacing: -0.005em;
+  }
+  .image {
+    width: 310px;
+    height: 232px;
+  }
+}
+
+/* ---------- quick-view modal ---------- */
+div.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.44);
+  animation: fadeIn 200ms ease both;
+}
+div.overlayClosing {
+  pointer-events: none;
+  animation: fadeOut 200ms ease both;
+}
+.dialog {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  padding: 56px 24px 32px;
+  border-radius: 24px;
+  background: #fff;
+  color: var(--mealo-ink);
+  text-align: center;
+  animation: pop 250ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.overlayClosing .dialog {
+  animation: popOut 250ms ease both;
+}
+.close.close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--mealo-ink);
+  transition: background-color 0.2s ease;
+}
+.close.close:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+.modalStage {
+  display: flex;
+  justify-content: center;
+  height: 205px;
+}
+.modalStage .modalImage {
+  width: auto;
+  height: 100%;
+}
+.modalChips {
+  justify-content: center;
+  margin-top: 20px;
+}
+.modalChip {
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--mealo-ink);
+}
+.dialog .modalTitle {
+  margin-top: 16px;
+  font-size: 28px;
+  line-height: 35px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.modalSub {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: -0.005em;
+  color: var(--mealo-ink-65);
+}
+.modalPoints {
+  display: inline-block;
+  margin: 14px auto 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--mealo-ink-89);
+}
+.modalPoints li {
+  position: relative;
+  padding-left: 16px;
+}
+.modalPoints li + li {
+  margin-top: 4px;
+}
+.modalPoints li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 8px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--mealo-trt-navy);
+}
+.modalPrice {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 18.2px;
+  letter-spacing: -0.005em;
+  color: var(--mealo-ink-54);
+}
+.dialog .modalCta {
+  margin-top: 28px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes pop {
+  from {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes popOut {
+  from {
+    transform: none;
+    opacity: 1;
+  }
+  to {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+}
+
+@media (min-width: 640px) {
+  div.overlay {
+    align-items: center;
+  }
+  .dialog {
+    padding: 56px 40px 40px;
+  }
+}
+
+/* real imagery in the cards and the quick view: cut-outs and photos fit inside the slot, the phone clip has a fixed width */
+.image .imageArt[data-shot],
+.modalStage .modalImage[data-shot] {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  align-self: center;
+}
+.image .imageArt[data-shot="photo"],
+.modalStage .modalImage[data-shot="photo"] {
+  border-radius: 18px;
+  box-shadow: 0 16px 30px rgba(10, 18, 34, 0.16);
+}
+.image .imageArt[data-shot="app"] {
+  width: 92%;
+  max-height: none;
+}
+.image .imageArt[data-shot="app"][data-frame="doc"] {
+  width: 64%;
+}
+.modalStage .modalImage[data-shot="app"] {
+  width: 350px;
+  max-height: none;
+}
+.modalStage .modalImage[data-shot="app"][data-frame="doc"] {
+  width: 262px;
+}
+.image .imageArt[data-shot="phone"] {
+  width: 86%;
+  height: auto;
+  max-height: none;
+}
+.modalStage .modalImage[data-shot="phone"] {
+  width: auto;
+  height: 82%;
+}

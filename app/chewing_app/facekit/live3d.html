@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mealo 3D 로봇 (실시간)</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0e14; color: #e8eef9; font: 15px system-ui, "Noto Sans KR", "Malgun Gothic", sans-serif; }
+  #robot { position: fixed; inset: 0; }
+  #bar { position: fixed; left: 12px; top: 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  #bar button { min-height: 40px; padding: 0 14px; border: 1.5px solid #26314a; border-radius: 10px; background: #0e1420; color: #e8eef9; font: inherit; font-weight: 700; cursor: pointer; }
+  #stat { position: fixed; left: 12px; bottom: 12px; color: #9fb0cc; font-weight: 600; }
+  #err { position: fixed; inset: 0; display: none; place-items: center; text-align: center; padding: 24px; }
+</style>
+</head>
+<body>
+<div id="robot" aria-label="3D 로봇 목업"></div>
+<div id="bar"><button id="end">끝내기</button><button id="face">얼굴만 보기</button><button id="inside">내부 보기</button><button id="back">뒷면</button><button id="front">앞</button></div>
+<div id="stat" aria-live="polite"></div>
+<div id="err">3D 화면에 필요한 three.js 를 받아 오지 못했어요(인터넷 연결이 필요합니다).<br><a href="live.html" style="color:#8fdbff">얼굴만 보기로 가기</a></div>
+<!-- 키트의 3D 모듈은 three.js r128 에 맞춰져 있다(kit/3d/README.md). 순서를 지킬 것 -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="kit/src/face-engine.js"></script>
+<script src="kit/src/face-player.js"></script>
+<script src="kit/3d/mealo-3d.js"></script>
+<script>
+  // 3D 모듈은 키트의 재생기(FacePlayer)를 안에 갖고 있어서, 여기서는 상황 이름과 횟수만 넘긴다.
+  // (얼굴만 보는 live.html 은 실시간용 재생기를 쓴다: 씹는 입을 실제 저작에 맞추는 것은 그쪽에만 있다.)
+  const $ = id => document.getElementById(id);
+  if (!window.THREE || !window.Mealo3D) { $('err').style.display = 'grid'; }
+  else {
+    const want = new URLSearchParams(location.search).get('style') || 's5';
+    const robot = Mealo3D.create($('robot'), { phone: 'ip14', state: '대기', style: want, background: 'dark' });
+    let evSeq = null, cur = '대기', evUntil = 0, idleSince = null, inside = false, lastN = -1, lastTot = -1;
+    const show = name => { if (name !== cur && robot.states.includes(name)) { cur = name; robot.setState(name); } };
+    async function poll() {
+      try {
+        const s = await (await fetch('/s', { cache: 'no-store' })).json();
+        if (s.tot > 0 && (s.n !== lastN || s.tot !== lastTot)) { lastN = s.n; lastTot = s.tot; robot.setCount(s.n, s.tot); }
+        if (evSeq !== null && s.evSeq !== evSeq && s.ev) { evUntil = Date.now() + 3300; show(s.ev); }      // 순간 상황: 전환 1초 + 재생 2초 뒤 바탕으로
+        evSeq = s.evSeq;
+        if (Date.now() > evUntil) show(s.base);
+        $('stat').textContent = s.running === false ? '식사가 끝났어요' : `${s.base}${s.tot > 0 ? ` · ${s.n}/${s.tot}` : ''}`;
+        if (s.running === false) { idleSince = idleSince || Date.now(); if (Date.now() - idleSince > 2500) location.href = 'index.html'; } else idleSince = null;
+      } catch (e) { $('stat').textContent = '측정 프로그램과 연결이 끊겼어요'; }
+      setTimeout(poll, 120);
+    }
+    poll();
+    $('inside').onclick = () => robot.showInside(inside = !inside);
+    $('back').onclick = () => robot.setView('뒷면');
+    $('front').onclick = () => robot.setView('예시 각도');
+  }
+  $('face').onclick = () => { location.href = 'live.html' + location.search; };
+  $('end').onclick = async () => { if (!confirm('식사를 끝낼까요?')) return; try { await fetch('/stop', { method: 'POST' }); } catch (e) { /* */ } location.href = 'index.html'; };
+</script>
+</body>
+</html>

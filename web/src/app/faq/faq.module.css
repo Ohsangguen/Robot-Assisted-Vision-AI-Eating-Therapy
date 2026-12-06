@@ -1,0 +1,158 @@
+.heroRobot {
+  display: block;
+  width: min(300px, 70%);
+  height: auto;
+  margin: 0 auto -8px;
+}
+
+.layout {
+  width: min(820px, 100% - 32px);
+  margin: 0 auto 64px;
+}
+
+.toc ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.toc a {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 48px;
+  background: var(--mealo-cream);
+  color: var(--mealo-ink-89);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.group {
+  margin-top: 56px;
+  scroll-margin-top: calc(var(--mealo-nav-h) + 20px);
+}
+.groupTitle {
+  font-size: 32px;
+  line-height: 38px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--mealo-ink-89);
+}
+
+.list {
+  margin-top: 16px;
+  border-radius: 24px;
+  background: var(--mealo-cream-light);
+  overflow: hidden;
+}
+.item + .item {
+  border-top: 1px solid rgba(0, 0, 0, 0.07);
+}
+
+.q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  list-style: none;
+  transition: background-color 0.3s ease;
+}
+.q::-webkit-details-marker {
+  display: none;
+}
+.q:focus-visible {
+  outline-offset: -3px;
+  border-radius: 14px;
+}
+.icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--mealo-ink-89);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease;
+}
+.item[open] .icon {
+  transform: rotate(45deg);
+  background: var(--t-faq-icon-open, #000);
+  color: #fff;
+}
+
+.a {
+  max-width: 660px;
+  padding: 0 20px 22px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--mealo-ink-65);
+  animation: open 0.3s ease both;
+}
+.a p + p {
+  margin-top: 10px;
+}
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mealo-maroon);
+}
+.link svg {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .toc a:hover {
+    background: var(--t-faq-toc-hover, rgb(234, 229, 212));
+  }
+  .q:hover {
+    background: rgba(0, 0, 0, 0.03);
+  }
+  .link:hover svg {
+    transform: translateX(4px);
+  }
+}
+
+@media (min-width: 740px) {
+  .layout {
+    margin-bottom: 88px;
+  }
+  .q {
+    padding: 24px 28px;
+    font-size: 20px;
+  }
+  .a {
+    padding: 0 28px 26px;
+  }
+  .groupTitle {
+    font-size: 40px;
+    line-height: 46px;
+  }
+}
+.heroRobot[data-shot] {
+  width: min(250px, 60%);
+  margin-bottom: 4px;
+}

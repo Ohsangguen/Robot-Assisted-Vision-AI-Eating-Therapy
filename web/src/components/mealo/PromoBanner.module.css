@@ -1,0 +1,50 @@
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: var(--mealo-promo-h, 44px);
+  padding: 0 16px;
+  background: var(--mealo-promo, rgb(228, 255, 139));
+  color: var(--mealo-promo-ink, #000);
+  font-size: 16px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chip {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: var(--mealo-promo-chip, rgba(0, 0, 0, 0.06));
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background-color 0.3s ease;
+}
+.chip svg {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 739px) {
+  .banner {
+    font-size: 14px;
+  }
+}
+
+@media (hover: hover) {
+  .banner:hover .chip {
+    background: var(--mealo-promo-chip-hover, rgba(0, 0, 0, 0.1));
+  }
+  .banner:hover .chip svg {
+    transform: translateX(3px);
+  }
+}

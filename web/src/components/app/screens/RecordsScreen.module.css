@@ -1,0 +1,45 @@
+.who {
+  font-weight: 600;
+}
+.dialog {
+  display: grid;
+  gap: 14px;
+}
+.dialog p {
+  margin: 0;
+}
+.items {
+  display: grid;
+  border: 1px solid var(--app-line);
+  border-radius: var(--app-radius-sm);
+}
+.item {
+  display: grid;
+  grid-template-columns: 1fr 150px 120px;
+  gap: 10px;
+  align-items: end;
+  padding: 10px 12px;
+}
+.item + .item {
+  border-top: 1px solid var(--app-line);
+}
+.itemName {
+  font-weight: 600;
+  align-self: center;
+}
+.itemField {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--app-faint);
+}
+
+@media (max-width: 560px) {
+  .item {
+    grid-template-columns: 1fr 1fr;
+  }
+  .itemName {
+    grid-column: 1 / -1;
+  }
+}

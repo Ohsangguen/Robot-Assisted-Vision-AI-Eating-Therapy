@@ -28,7 +28,7 @@
 
 | 항목 | 결과 |
 |---|---|
-| 저작마다의 힘 정확도 (v0.4.3) | **83%** (오차 중앙값 17.4%, 시뮬레이션 정답 4,268회 대비) |
+| 저작마다의 힘 정확도 (v0.4.3) | **83%** |
 | 한 입 단위 힘 순위 | **ρ 0.90** |
 | 실제 식사 영상 재현성 | **0.92~0.97** (같은 저작을 다시 추론했을 때) |
 | 확실한 저작 포착 | **36 / 38** (앱, 30 fps) |
@@ -77,6 +77,18 @@ $$
 
 음식 경도가 기본 횟수를 정하고, 한 입이 크거나 약하게 씹을수록 목표가 늘어난다. 기준 힘 F_ref는 본인 중앙값이라 절대 스케일 오차에 강건하다.
 
+## 앱과 보호자 웹
+
+<p align="center">
+<img src="web/public/media/img/mealo-front.png" width="360" alt="Mealo 로봇">
+<img src="web/public/media/img/app-today.png" width="440" alt="보호자 웹 오늘 화면">
+</p>
+
+| | 내용 | 코드 |
+|---|---|---|
+| 측정 앱 | 웹캠으로 저작·투입을 세고 한 입마다 안내. 연구자 화면과 대상자 얼굴 화면 | [`app/`](app) |
+| 보호자 웹 | 식사 설정, 이용자별 기록, 리포트 (가상 데이터) + 소개 사이트 | [`web/`](web) |
+
 ## 연구 경과
 
 | 판 | 핵심 | 문서 |
@@ -102,6 +114,13 @@ $$
 ## 실행
 
 ```bash
+# 측정 앱
+cd app/chewing_app && python models_download.py && python main.py
+
+# 보호자 웹
+cd web && npm install && npm run dev
+
+# 연구 코드
 pip install -r requirements.txt
 cd realtime && python download_models.py      # MediaPipe 얼굴·손 랜드마커
 python test_food.py photo.jpg                 # 음식 인식만 확인 (사진 한 장)
@@ -119,6 +138,8 @@ python real_stats.py                          # 실제 영상 저작 운동 통�
 │   ├── paper/          RESKO 2026 논문
 │   ├── presentation/   RESKO 2026 발표, PINN 연구 경과
 │   └── poster/         기말·중간 포스터
+├── app/                측정 앱 (chewing_app, chewing_analyzer)
+├── web/                보호자 웹 앱 + 소개 사이트 (Next.js)
 ├── docs/               연구 문서 1~6장, 그림 (img/v043: v0.4.3 성능)
 ├── realtime/           실시간 비전 (저작 카운트 · 음식 인식 · 부피 · 목표 횟수)
 ├── simulation/         영상 → θ(t) 추출, 실제 운동 통계

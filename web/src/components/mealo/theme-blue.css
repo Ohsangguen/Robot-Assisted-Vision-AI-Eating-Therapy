@@ -1,0 +1,190 @@
+/*
+ * "blue" colour version (default): cool whites and soft, slightly desaturated colour worlds, with KAIST blue
+ * (#004191) as the brand anchor for accent words, primary pills and links.
+ *
+ * How it works: every themed colour in the module CSS is written `var(--t-…, <classic value>)`. The classic
+ * (reference) look is those fallbacks; this file gives the variables their blue-theme values, and re-points the
+ * `--mealo-*` palette tokens of mealo.css. Part 1: palette, shell, hero, read, character.
+ * Part 2 (theme-blue-sections.css): how, audience, caregiver, research, inquiry, standalone pages.
+ */
+.mealo[data-theme="blue"] {
+  /* palette */
+  --b-brand: #004191;
+  --b-brand-press: #003478;
+  --b-ink: #0b1220;
+  --b-ink-2: #3d4c63;
+  --b-white-cool: #f7f9fc;
+  --b-mist-1: #f5f8fc;
+  --b-mist-2: #e9f0f8;
+  --b-mist-3: #d7e3f2;
+  --b-mist-4: #bfd1e8;
+  --b-sage-1: #f1f6f2;
+  --b-sage-2: #e4ede6;
+  --b-sage-3: #cfdfd3;
+  --b-sage-mid: #3f7359;
+  --b-sage-deep: #2b5a45;
+  --b-lav-1: #f4f3f9;
+  --b-lav-2: #e6e4f1;
+  --b-lav-3: #d5d2e8;
+  --b-lav-deep: #46407a;
+  --b-lav-ink: #2a2750;
+  --b-slate: #3d587c;
+  --b-deep: #1f3552;
+  --b-deep-2: #172a44;
+  --b-amber: #ffd98a;
+  --b-amber-soft: #ffe7a8;
+  --b-amber-ink: #5a4200;
+
+  /* palette tokens of mealo.css, re-pointed */
+  --mealo-cream: var(--b-mist-1);
+  --mealo-cream-light: var(--b-white-cool);
+  --mealo-ink: var(--b-ink);
+  --mealo-ink-89: var(--b-ink);
+  --mealo-ink-65: rgba(11, 18, 32, 0.74);
+  --mealo-ink-54: rgba(11, 18, 32, 0.66);
+  --mealo-ink-44: rgba(11, 18, 32, 0.62);
+  --mealo-maroon: var(--b-brand);
+  --mealo-lime: #e3eefb;
+  --mealo-wl-bg: var(--b-deep);
+  --mealo-wl-accent: #e3eefb;
+  --mealo-wl-accent-ink: var(--b-ink);
+  --mealo-sex-bg: var(--b-deep);
+  --mealo-sex-blue: #3f6aa8;
+  --mealo-trt-navy: var(--b-deep);
+  --mealo-trt-gold: #f3d98a;
+  --mealo-trt-gold-2: #f3d98a;
+  --mealo-trt-text: var(--b-ink);
+  --mealo-trt-cream: var(--b-sage-1);
+  --mealo-pep-bg: var(--b-lav-1);
+  --mealo-pep-brown: var(--b-lav-ink);
+  --mealo-labs-bg-1: #9db6d8;
+  --mealo-labs-bg-2: #c9d9ee;
+  --mealo-labs-tile: rgba(255, 255, 255, 0.6);
+  --mealo-trust-accent: var(--b-brand);
+  --t-pill-solid-bg: var(--b-brand);
+
+  /* promo strip, nav, drawer, footer */
+  --mealo-promo: var(--b-mist-2);
+  --mealo-promo-ink: var(--b-ink);
+  --mealo-promo-chip: rgba(0, 65, 145, 0.1);
+  --mealo-promo-chip-hover: rgba(0, 65, 145, 0.17);
+  --mealo-top-bg: #fff;
+  --mealo-top-accent: var(--b-brand);
+  --t-nav-login-bg: var(--b-brand);
+  --t-nav-login-fg: #fff;
+  --t-nav-login-hover: var(--b-brand-press);
+  --t-drawer-card: var(--b-mist-2);
+  --t-drawer-card-glow: radial-gradient(ellipse at 50% 55%, rgba(255, 255, 255, 0.9) 0%, rgba(245, 248, 252, 0.5) 45%, rgba(233, 240, 248, 0) 75%);
+  --t-drawer-tile: rgba(0, 65, 145, 0.05);
+  --t-drawer-tile-hover: rgba(0, 65, 145, 0.09);
+  --t-thumb-bg: var(--b-mist-2);
+  --t-footer-bg: var(--b-deep-2);
+  --t-footer-dim: rgba(255, 255, 255, 0.68);
+  --t-footer-btn-fg: var(--b-brand);
+  --t-footer-eye: #a8d4ff;
+
+  /* hero: white, two featured tiles in mist blue and sage, four small tiles with their own accent hue */
+  --t-hero-tile-ink: var(--b-ink);
+  --t-hero-tile-bg: linear-gradient(to right, var(--b-mist-3), var(--b-mist-2));
+  --t-hero-tile-accent: var(--b-brand);
+  --t-hero-tile-hover:
+    radial-gradient(58% 95% at 58% 110%, rgba(255, 232, 168, 0.9) 0%, rgba(255, 240, 205, 0.5) 44%, rgba(255, 255, 255, 0) 78%),
+    linear-gradient(180deg, #b9cfea 0%, #cbdcf1 45%, #e3ecf7 100%);
+  --t-hero-tile-glow: radial-gradient(closest-side, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 100%);
+  --mealo-top-tile-2: linear-gradient(to right, #dbe7de, var(--b-sage-3));
+  --t-hero-web-accent: var(--b-sage-deep);
+  --t-hero-web-glow: radial-gradient(closest-side, rgba(255, 255, 255, 0.9) 0%, rgba(241, 246, 242, 0.6) 62%, rgba(241, 246, 242, 0) 100%);
+  --t-hero-web-eye: #9fe3bd;
+  --mealo-top-tile-a: #eef2f7;
+  --mealo-top-tile-b: var(--b-white-cool);
+  --t-hero-cat1-lead: var(--b-ink-2);
+  --t-hero-cat1-word: var(--b-brand);
+  --t-hero-cat1-accent: #3f6aa8;
+  --t-hero-cat2-lead: #6e4a40;
+  --t-hero-cat2-word: #9c5a45;
+  --t-hero-cat2-accent: #9c5a45;
+  --t-hero-cat3-lead: #3c5a4a;
+  --t-hero-cat3-word: #2f6b52;
+  --t-hero-cat3-accent: var(--b-sage-mid);
+  --t-hero-cat4-lead: #4a467a;
+  --t-hero-cat4-word: #5b4fa0;
+  --t-hero-cat4-accent: #625aa6;
+  --t-art-paper: #fff;
+  --t-art-bar: var(--b-mist-2);
+  --t-art-dot: var(--b-mist-3);
+
+  /* read: light and calm, one restrained blue block (the caregiver-web tile) */
+  --t-rd-bg: linear-gradient(var(--b-mist-1) 0%, #fff 46%, var(--b-mist-1) 100%);
+  --t-rd-ink: var(--b-ink);
+  --t-rd-orbit-shadow: rgba(30, 60, 110, 0.2);
+  --t-rd-accent: var(--b-brand);
+  --t-rd-beam:
+    radial-gradient(34% 30% at 50% 50%, rgba(120, 160, 215, 0.3), rgba(120, 160, 215, 0) 100%),
+    linear-gradient(122deg, rgba(120, 160, 215, 0) 26%, rgba(120, 160, 215, 0.1) 40%, rgba(120, 160, 215, 0.17) 49%, rgba(120, 160, 215, 0.1) 58%, rgba(120, 160, 215, 0) 72%);
+  --t-rd-bubble-a-bg: var(--b-brand);
+  --t-rd-bubble-a-fg: #fff;
+  --t-rd-bubble-b-bg: rgba(255, 255, 255, 0.86);
+  --t-rd-bubble-b-ring: rgba(0, 65, 145, 0.24);
+  --t-rd-bubble-b-fg: var(--b-brand);
+  --t-rd-pill-bg: var(--b-brand);
+  --t-rd-pill-fg: #fff;
+  --t-rd-card-bg: linear-gradient(#fff, var(--b-mist-2));
+  --t-rd-card-ring: inset 0 0 0 1px rgba(0, 65, 145, 0.1);
+  --t-rd-card-ink: var(--b-ink);
+  --t-rd-card-note: var(--b-ink-2);
+  --t-rd-chip-bg: var(--b-amber-soft);
+  --t-rd-chip-fg: var(--b-amber-ink);
+  --t-rd-card-bubble-bg: var(--b-mist-3);
+  --t-rd-card-bubble-fg: var(--b-brand-press);
+  --t-rd-disc: rgba(11, 18, 32, 0.68);
+  --t-rd-app-bg:
+    radial-gradient(70% 90% at 62% 58%, #3f6ba6 0%, rgba(63, 107, 166, 0) 70%),
+    linear-gradient(100deg, #1f4a85 0%, #2a5c9e 55%, #1f4a85 100%);
+  --t-rd-app-pill-bg: #fff;
+  --t-rd-app-pill-fg: var(--b-brand);
+  --t-rd-app-caption: rgba(255, 255, 255, 0.95);
+  --t-rd-device-shadow: 0 40px 80px rgba(10, 30, 60, 0.4);
+  --t-rd-scale-bg:
+    radial-gradient(46% 60% at 50% 66%, #fff 0%, rgba(255, 255, 255, 0) 100%),
+    linear-gradient(var(--b-mist-2), #dde7f4);
+  --t-rd-scale-ring: inset 0 0 0 1px rgba(0, 65, 145, 0.1);
+  --t-rd-scale-ink: var(--b-ink);
+  --t-rd-scale-dim: var(--b-ink-2);
+  --t-rd-scale-label: var(--b-ink-2);
+  --t-rd-scale-num: var(--b-brand);
+  --t-rd-scale-unit: rgba(0, 65, 145, 0.7);
+  --t-rd-scale-dot: var(--b-sage-mid);
+
+  /* character: the one deep section (soft slate blue), so the on-screen character glows */
+  --t-char-bg:
+    radial-gradient(70% 420px at 72% 330px, rgba(157, 182, 216, 0.45) 0%, rgba(157, 182, 216, 0) 100%),
+    linear-gradient(#3d587c 0px, #344e71 320px, #283f5e 760px, #1f3552 1200px, #1a2d47 100%);
+  --t-char-quiz: linear-gradient(#427459 0%, #335f4a 100%);
+  --t-char-sub: rgba(255, 255, 255, 0.74);
+  --t-char-pill-bg: #fff;
+  --t-char-pill-fg: var(--b-brand);
+  --t-fact-frame: rgba(10, 20, 36, 0.3);
+  --t-fact-stars: #f3d98a;
+}
+
+/* robots in the read section get cool eyes and light bars (the content's warm ones were tuned for brown) */
+.mealo[data-theme="blue"] #read {
+  --robot-eye: #8fd6ff;
+  --robot-led-a: #6fb8ff;
+  --robot-led-b: #b9d4f5;
+}
+.mealo[data-theme="blue"] #read [role="listitem"]:nth-child(4n + 2) {
+  --robot-eye: #fff;
+  --robot-led-a: #fff;
+  --robot-led-b: #8fd6ff;
+}
+.mealo[data-theme="blue"] #read [role="listitem"]:nth-child(4n + 3) {
+  --robot-eye: #bfe0ff;
+  --robot-led-a: #9fe3bd;
+  --robot-led-b: #8fd6ff;
+}
+.mealo[data-theme="blue"] #read [role="listitem"]:nth-child(4n) {
+  --robot-eye: #ffe7a8;
+  --robot-led-a: #ffd98a;
+  --robot-led-b: #8fd6ff;
+}

@@ -1,0 +1,282 @@
+/* Live caregiver-web preview inside the phone slot of the wide tile. */
+.preview {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+}
+.tabs {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  gap: 2px;
+  margin-top: 20px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--t-cg-tabs-bg, rgba(0, 0, 0, 0.2));
+}
+.tabs .tab {
+  position: relative;
+  overflow: hidden;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--t-cg-tab-fg, rgba(255, 255, 255, 0.86));
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.tabs .tab[aria-selected="true"] {
+  background: #fff;
+  color: #000;
+}
+@media (hover: hover) {
+  .tabs .tab[aria-selected="false"]:hover {
+    background: var(--t-cg-tab-hover, rgba(255, 255, 255, 0.14));
+  }
+}
+.tabTimer {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--mealo-labs-bg-1);
+  transform-origin: left center;
+  animation: tabTimer 7s linear both;
+}
+.preview:hover .tabTimer,
+.preview:focus-within .tabTimer {
+  animation-play-state: paused;
+}
+@keyframes tabTimer {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* phone body: rises from the tile's bottom edge like the reference's hand-held phone */
+.device {
+  position: relative;
+  flex: none;
+  width: 372px;
+  margin-top: 18px;
+  padding: 12px 12px 0;
+  border-radius: 44px 44px 0 0;
+  background: linear-gradient(160deg, #2b2d32 0%, #0a0b0d 55%, #000 100%);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18) inset, 0 30px 60px -20px var(--t-cg-device-shadow, rgba(60, 30, 14, 0.55));
+}
+.camera {
+  position: absolute;
+  z-index: 2;
+  top: 4px;
+  left: 50%;
+  width: 54px;
+  height: 4px;
+  margin-left: -27px;
+  border-radius: 4px;
+  background: #34373d;
+}
+.screen {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 372 / 502;
+  border-radius: 32px 32px 0 0;
+  background: #fff;
+}
+.placeholder {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #f1f3f6 0%, #f8f9fb 50%, #f1f3f6 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* 앱 화면: 고정 크기로 그리고 기기 폭에 맞춰 줄인다. app.css 의 .mealo.mealo-app (화면 전체 높이)을 되돌린다. */
+.screen .canvas.canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  min-height: 0;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  transform-origin: 0 0;
+  background: var(--app-bg);
+  text-align: left;
+}
+.appBar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 14px;
+  background: var(--app-surface);
+  border-bottom: 1px solid var(--app-line);
+}
+.appBarName {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--app-faint);
+}
+.appBarView {
+  margin-left: 4px;
+  padding-left: 10px;
+  border-left: 1px solid var(--app-line);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.appBarChip {
+  margin-left: auto;
+}
+.appBody {
+  flex: 1;
+  min-height: 0;
+  padding: 12px;
+  overflow: hidden;
+  animation: viewIn 0.5s var(--ease) both;
+}
+@keyframes viewIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.wide {
+  grid-column: 1 / -1;
+}
+.wide :global(.app-menu-chips li) {
+  padding: 6px 14px;
+  font-size: 15px;
+}
+.stack {
+  display: grid;
+  gap: 12px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.whoName {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.reportCard {
+  display: grid;
+  gap: 16px;
+}
+.reportHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--app-ink);
+}
+.reportName {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.reportPeriod {
+  text-align: right;
+}
+.reportH {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--app-primary);
+}
+.findings {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding-left: 18px;
+  list-style: disc;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.canvas[data-narrow] .cols {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.canvas[data-narrow] .stats {
+  gap: 8px;
+}
+.canvas[data-narrow] .stats :global(.app-card) {
+  padding: 10px;
+}
+.canvas[data-narrow] .stats :global(.app-stat__label) {
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .device {
+    width: 330px;
+  }
+}
+@media (max-width: 900px) {
+  .preview {
+    height: auto;
+  }
+  .tabs {
+    margin-top: 0;
+  }
+  .device {
+    width: 280px;
+    padding: 9px 9px 0;
+    border-radius: 34px 34px 0 0;
+  }
+  .camera {
+    top: 3px;
+    width: 44px;
+    height: 3px;
+    margin-left: -22px;
+  }
+  .screen {
+    border-radius: 25px 25px 0 0;
+  }
+}
+
+.previewNote {
+  position: relative;
+  z-index: 2;
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--t-cg-preview-note, rgba(255, 255, 255, 0.82));
+}
+.previewNote + .device {
+  margin-top: 10px;
+}

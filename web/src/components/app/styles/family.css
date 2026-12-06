@@ -1,0 +1,215 @@
+/* 보호자용(/app/family…): 왼쪽 메뉴 없이 가운데 한 칸. 폰을 먼저 생각한 크기. + 관리사용/보호자용 바꾸기 */
+
+/* ---------- 버전 바꾸기(두 버전 공통) ---------- */
+.mealo-app .app-role__item {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 0 10px;
+  font-size: 12.5px;
+}
+.mealo-app .app-role__item.is-active {
+  background: var(--app-primary);
+  color: #fff;
+  font-weight: 600;
+}
+@media (hover: hover) {
+  .mealo-app .app-role__item:not(.is-active):hover {
+    background: var(--app-soft);
+    color: var(--app-ink);
+  }
+}
+
+/* ---------- 틀 ---------- */
+.app-fam {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+.app-fam-col {
+  width: 100%;
+  max-width: 752px;
+  margin: 0 auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+.app-fam-head {
+  background: var(--app-surface);
+}
+.app-fam-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--app-line);
+}
+.app-fam-bar__role {
+  margin-left: auto;
+}
+.app-fam-who {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 18px;
+  padding-bottom: 10px;
+}
+.app-fam-who__name {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+.app-fam-who__sub {
+  font-size: 13px;
+  color: var(--app-faint);
+}
+.app-fam-who__switch {
+  flex: none;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--app-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.app-fam-tabs {
+  position: static;
+}
+.app-fam-main {
+  flex: 1;
+  padding-top: 18px;
+  padding-bottom: 40px;
+}
+
+/* ---------- 글 ---------- */
+.app-fam-title {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+}
+.app-fam-lead {
+  margin-top: 4px;
+  font-size: 15px;
+  color: var(--app-muted);
+}
+/* 숫자보다 먼저 읽히는 다정한 한 문장 */
+.app-fam-say {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
+}
+.app-fam-sub {
+  margin: 16px 0 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--app-faint);
+}
+.app-fam-foot {
+  margin-top: 10px;
+}
+.app-fam-more {
+  margin-top: 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--app-primary);
+}
+.app-fam-quote {
+  padding: 10px 12px;
+  border-left: 3px solid var(--app-primary);
+  border-radius: 0 var(--app-radius-sm) var(--app-radius-sm) 0;
+  background: var(--app-primary-soft);
+  color: var(--app-ink);
+  font-size: 14.5px;
+  white-space: pre-wrap;
+}
+.app-fam-nums {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 12px;
+  border: 1px solid var(--app-line);
+  border-radius: var(--app-radius-sm);
+}
+.app-fam-nums > div {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+}
+.app-fam-nums > div + div {
+  border-left: 1px solid var(--app-line);
+}
+
+/* ---------- 고르기 ---------- */
+.app-fam-pick > li + li {
+  border-top: 1px solid var(--app-line);
+}
+.mealo-app .app-fam-pick__row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 60px;
+  padding: 10px 16px;
+  text-align: left;
+  cursor: pointer;
+}
+.app-fam-pick__text {
+  display: grid;
+  gap: 1px;
+}
+.app-fam-pick__name {
+  font-size: 15px;
+  font-weight: 600;
+}
+@media (hover: hover) {
+  .mealo-app .app-fam-pick__row:hover {
+    background: var(--app-soft);
+  }
+}
+
+/* 리포트: 가운데 칸 안에서는 문서 테두리와 여백을 줄인다 */
+.app-fam-report > article {
+  padding: 20px 16px;
+}
+
+@media (min-width: 741px) {
+  .app-fam-bar {
+    padding: 0 24px;
+  }
+  .app-fam-report > article {
+    padding: 28px;
+  }
+}
+@media (max-width: 480px) {
+  .app-header .app-brand__tag {
+    display: none;
+  }
+  .app-site-link__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}
+@media print {
+  .app-fam {
+    display: block;
+    min-height: 0;
+  }
+  .app-fam-col,
+  .app-fam-main {
+    max-width: none;
+    padding: 0;
+  }
+  .app-fam-report > article {
+    padding: 0;
+  }
+}

@@ -1,0 +1,84 @@
+<title>식사 로봇 표정 전환기</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap">
+<style>
+/* 한 화면 도구: 위에 고르기, 가운데 큰 화면, 아래 전환 프레임 줄 */
+:root{--bg:#F3F5FA;--panel:#FFFFFF;--fg:#14213D;--muted:#5B6683;--line:#D5DBEA;--accent:#1540B4;--accent-fg:#FFFFFF;--chip:#E6ECFA;
+ --sans:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0F1424;--panel:#171E33;--fg:#E7ECF8;--muted:#9AA6C4;--line:#2A3452;--accent:#8FA9FF;--accent-fg:#0F1424;--chip:#22305A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1424;--panel:#171E33;--fg:#E7ECF8;--muted:#9AA6C4;--line:#2A3452;--accent:#8FA9FF;--accent-fg:#0F1424;--chip:#22305A;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px}
+.wrap{max-width:1100px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:16px}
+h1{font-size:22px;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:4px 0 0;font-size:14px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.field{display:grid;gap:4px;min-width:0;flex:1 1 200px}
+.field label{font-size:12px;color:var(--muted);letter-spacing:.02em}
+select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);min-width:0;width:100%}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;border:0;background:var(--panel);color:var(--fg);padding:8px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg)}
+.btn{font:inherit;font-weight:700;border:1px solid var(--accent);background:var(--panel);color:var(--accent);padding:8px 14px;border-radius:8px;cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--accent-fg)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:10px}
+.screen{width:100%;aspect-ratio:844/390;max-width:100%;border-radius:10px;overflow:hidden;background:#000}
+.screen svg{display:block;width:100%;height:100%}
+.status{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.pill{background:var(--chip);color:var(--fg);border-radius:999px;padding:3px 10px;font-weight:700}
+.pill.on{background:var(--accent);color:var(--accent-fg)}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.strip svg{width:100%;height:auto;display:block;border-radius:6px;border:1px solid var(--line)}
+.strip figure{margin:0;display:grid;gap:2px;font-size:11px;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
+.flows{display:flex;flex-wrap:wrap;gap:6px}
+.flows button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:4px 10px;cursor:pointer}
+.flows button:hover{border-color:var(--accent)}
+h2{font-size:15px;margin:0}
+@media (max-width:640px){.strip{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (prefers-reduced-motion: reduce){.screen{scroll-behavior:auto}}
+</style>
+<div class="wrap">
+ <header><h1>식사 로봇 표정 전환기</h1><p class="sub">상황 72개(많은 횟수 표시 6종 포함) 사이의 모든 전환을 골라 바로 재생합니다. 앞 상황 2초 → 전환 1초 → 뒤 상황 2초 (24fps).</p></header>
+ <div class="bar">
+  <div class="seg" role="group" aria-label="초안"><button id="k2" aria-pressed="true">초안 2</button><button id="k4" aria-pressed="false">초안 4</button></div>
+  <div class="field"><label for="from">앞 상황</label><select id="from"></select></div>
+  <div class="field"><label for="to">뒤 상황</label><select id="to"></select></div>
+  <button class="btn" id="swap" type="button">앞뒤 바꾸기</button>
+  <button class="btn primary" id="play" type="button">멈춤</button>
+ </div>
+ <section class="stage" aria-label="화면">
+  <div class="screen" id="screen"></div>
+  <div class="status"><span class="pill" id="pA">앞 상황</span><span class="pill" id="pT">전환</span><span class="pill" id="pB">뒤 상황</span><span id="fno"></span></div>
+ </section>
+ <section class="stage"><h2>전환 프레임 24장 중 4장마다</h2><div class="strip" id="strip"></div></section>
+ <section class="stage"><h2>실제 식사 흐름에서 쓰는 전환 (<span id="ecount"></span>개, Figma에 프레임으로 들어간 것)</h2><div class="flows" id="flows"></div></section>
+</div>
+<script>
+/*ANIM*/
+</script>
+<script>
+(function(){const M=window.MA;let key='s2',seq=[],marks=[0,0,0],i=0,playing=true,timer=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const toSvg=x=>x.svg.replace('</svg>',x.texts.map(t=>`<text x="${t.x}" y="${t.y+t.size*.85}" font-family="Noto Sans KR, sans-serif" font-weight="700" font-size="${t.size}" fill="${t.color}" opacity="${t.op??1}" text-anchor="${t.anchor}" transform="rotate(${-(t.rot||0)} ${t.x} ${t.y+t.size*.5})">${esc(t.s)}</text>`).join('')+'</svg>');
+const opts=()=>M.A.map(([g,l])=>`<optgroup label="${g}">`+l.map(s=>`<option>${s.n}</option>`).join('')+'</optgroup>').join('');
+$('from').innerHTML=opts();$('to').innerHTML=opts();$('from').value='씹기 양쪽';$('to').value='목표 도달 순간';
+function build(){const A=M.BY[$('from').value],B=M.BY[$('to').value];
+ if(A===B){seq=M.frames(key,A).map(toSvg);marks=[seq.length,seq.length,seq.length];$('strip').innerHTML='<p class="sub">같은 상황을 골랐어요. 다른 뒤 상황을 고르면 전환이 보여요.</p>';i=0;show();return}
+ const fa=M.frames(key,A),tr=M.transition(key,A,B),fb=M.frames(key,B);
+ seq=[...fa,...tr,...fb].map(toSvg);marks=[fa.length,fa.length+tr.length,seq.length];
+ const strip=[fa[fa.length-1],...tr.filter((_,j)=>j%4===3),fb[0]];
+ $('strip').innerHTML=strip.map((x,j)=>`<figure>${toSvg(x)}<figcaption>${j===0?'앞 끝':j===strip.length-1?'뒤 시작':'전환 '+(j*4)}</figcaption></figure>`).join('');i=0;show()}
+function show(){$('screen').innerHTML=seq[i]||'';const ph=i<marks[0]?0:i<marks[1]?1:2;['pA','pT','pB'].forEach((p,j)=>$(p).classList.toggle('on',j===ph));$('fno').textContent=`${i+1} / ${seq.length} 프레임`}
+function tick(){i=(i+1)%seq.length;show()}
+function run(){clearInterval(timer);if(playing)timer=setInterval(tick,1000/24)}
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'멈춤':'재생';run()};
+$('swap').onclick=()=>{const a=$('from').value;$('from').value=$('to').value;$('to').value=a;build()};
+$('from').onchange=build;$('to').onchange=build;
+for(const k of ['2','4'])$('k'+k).onclick=()=>{key='s'+k;$('k2').setAttribute('aria-pressed',k==='2');$('k4').setAttribute('aria-pressed',k==='4');build()};
+$('ecount').textContent=M.E.length;
+$('flows').innerHTML=M.E.map(([a,b])=>`<button type="button" data-a="${a}" data-b="${b}">${a} → ${b}</button>`).join('');
+$('flows').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('from').value=b.dataset.a;$('to').value=b.dataset.b;build();window.scrollTo({top:0,behavior:'smooth'})};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){playing=false;$('play').textContent='재생'}
+build();run()})();
+</script>

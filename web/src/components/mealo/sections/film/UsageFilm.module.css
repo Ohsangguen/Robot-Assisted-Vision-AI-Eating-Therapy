@@ -1,0 +1,374 @@
+/*
+ * Usage film: a dark 16:9 frame, a caption line, and the chapter boxes.
+ * The frame is dark in both colour versions; caption and boxes take the section's tones
+ * (classic values are the defaults, the blue theme overrides them below).
+ */
+.film {
+  --film-ink: #fff;
+  --film-dim: rgba(255, 255, 255, 0.72);
+  --film-box: rgba(255, 255, 255, 0.07);
+  --film-box-ring: rgba(255, 255, 255, 0.12);
+  --film-on: var(--mealo-wl-accent);
+  --film-on-ink: var(--mealo-wl-accent-ink);
+  --film-on-dim: rgba(69, 52, 33, 0.78);
+  --film-accent: var(--mealo-wl-accent);
+  --film-shadow: 0 40px 80px rgba(20, 12, 4, 0.45);
+
+  width: min(1100px, 100% - 32px);
+  margin-inline: auto;
+  color: var(--film-ink);
+  text-align: left;
+}
+
+:global(.mealo[data-theme="blue"]) .film {
+  --film-ink: #0b1220;
+  --film-dim: #3d4c63;
+  --film-box: #e9f0f8;
+  --film-box-ring: rgba(0, 65, 145, 0.1);
+  --film-on: #004191;
+  --film-on-ink: #fff;
+  --film-on-dim: rgba(255, 255, 255, 0.82);
+  --film-accent: #004191;
+  --film-shadow: 0 30px 70px rgba(30, 60, 110, 0.22);
+}
+
+/* ---------- stack: the next film peeks out behind the playing one ---------- */
+.stack {
+  position: relative;
+  margin-top: 12px;
+}
+
+.behind {
+  position: absolute;
+  inset: -12px -14px 12px 14px;
+  border-radius: 28px;
+  background: #1a1d22 center / cover no-repeat;
+  box-shadow: inset 0 0 0 100vmax rgba(11, 13, 16, 0.45);
+}
+
+.who {
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(12, 14, 18, 0.62);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  font-size: 13px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+
+.who i {
+  font-style: normal;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.next {
+  position: absolute;
+  right: -14px;
+  top: -12px;
+  transform: translate(35%, -35%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--film-on);
+  color: var(--film-on-ink);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.next:focus-visible {
+  outline: 2px solid var(--film-accent);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .next:hover {
+    transform: translate(35%, -35%) scale(1.08);
+  }
+}
+
+@media (hover: hover) and (max-width: 740px) {
+  .next:hover {
+    transform: translate(0, -40%) scale(1.08);
+  }
+}
+
+/* ---------- frame ---------- */
+.frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #0b0d10;
+  box-shadow: var(--film-shadow);
+  isolation: isolate;
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pending {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(60% 70% at 50% 45%, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 70%) center / cover no-repeat,
+    #0b0d10;
+  background-size: cover;
+  background-position: center;
+}
+
+.pending span {
+  font-size: 14px;
+  letter-spacing: -0.005em;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.toggle {
+  position: absolute;
+  left: 18px;
+  bottom: 22px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(12, 14, 18, 0.62);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: #fff;
+  cursor: pointer;
+}
+
+.toggle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .toggle:hover {
+    background: rgba(12, 14, 18, 0.82);
+  }
+}
+
+.progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.progress i,
+.bar i {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+}
+
+.progress i {
+  background: #fff;
+  transform: scaleX(var(--film-p, 0));
+}
+
+/* ---------- caption (height reserved so chapters never shift) ---------- */
+.caption {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 84px;
+  padding: 18px 6px 0;
+}
+
+.detail {
+  max-width: 720px;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--film-ink);
+  text-wrap: pretty;
+}
+
+.detail small {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--film-dim);
+}
+
+.note {
+  flex: none;
+  margin: 3px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--film-dim);
+  white-space: nowrap;
+}
+
+/* ---------- chapters ---------- */
+.chapters {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.chapter {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 136px;
+  padding: 17px 14px 16px;
+  border: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--film-box);
+  box-shadow: inset 0 0 0 1px var(--film-box-ring);
+  color: var(--film-dim);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.chapter[aria-selected="true"] {
+  background: var(--film-on);
+  box-shadow: none;
+  color: var(--film-on-dim);
+}
+
+.chapter:focus-visible {
+  outline: 2px solid var(--film-accent);
+  outline-offset: 2px;
+}
+
+.bar {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+}
+
+.bar i {
+  background: var(--film-on-ink);
+  opacity: 0.7;
+  transform: scaleX(var(--chapter-p, 0));
+}
+
+.num {
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--film-accent);
+}
+
+.title {
+  margin-top: 9px;
+  font-size: 15px;
+  line-height: 1.32;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--film-ink);
+  text-wrap: balance;
+}
+
+.text {
+  margin-top: 6px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  letter-spacing: -0.005em;
+}
+
+.chapter[aria-selected="true"] .num,
+.chapter[aria-selected="true"] .title {
+  color: var(--film-on-ink);
+}
+
+@media (max-width: 1024px) {
+  .chapters {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    padding: 3px;
+    margin-inline: -3px;
+  }
+  .chapters::-webkit-scrollbar {
+    display: none;
+  }
+  .chapter {
+    flex: 0 0 208px;
+    scroll-snap-align: center;
+  }
+}
+
+@media (max-width: 740px) {
+  .film {
+    width: calc(100% - 24px);
+  }
+  .frame,
+  .behind {
+    border-radius: 20px;
+  }
+  .behind {
+    inset: -9px -7px 9px 7px;
+  }
+  .next {
+    right: 4px;
+    top: -9px;
+    transform: translate(0, -40%);
+    width: 40px;
+    height: 40px;
+  }
+  .who {
+    left: 12px;
+    top: 12px;
+    font-size: 12px;
+  }
+  .toggle {
+    left: 12px;
+    bottom: 14px;
+    width: 36px;
+    height: 36px;
+  }
+  .caption {
+    flex-direction: column;
+    gap: 8px;
+    min-height: 168px;
+    padding: 14px 4px 0;
+  }
+  .detail {
+    font-size: 15px;
+  }
+  .note {
+    white-space: normal;
+  }
+}

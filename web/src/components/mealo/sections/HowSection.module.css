@@ -1,0 +1,338 @@
+/* How section — same geometry as the source: DarkPanel (1425×1588) + ProtocolBand (1425×1766) */
+
+.section {
+  margin-block: 24px;
+  color: var(--mealo-trt-text);
+}
+
+.container {
+  width: 100%;
+  max-width: 1131px;
+  margin-inline: auto;
+  padding-inline: 25px;
+}
+
+/* ---------- DarkPanel ---------- */
+.panel {
+  position: relative;
+  isolation: isolate;
+  padding-top: 4px;
+  padding-bottom: 40px;
+  background: var(--t-how-panel, linear-gradient(rgb(103, 125, 136) 40%, rgb(62, 90, 105) 75%, rgb(46, 79, 95) 92%));
+}
+/* stands in for the source's hero photo: warm hazy sky with a low sun, the robot on the right */
+.heroArt {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  height: 563px;
+  overflow: hidden;
+  background: var(--t-how-art,
+    radial-gradient(150px 150px at 82% 16%, rgba(255, 252, 240, 0.95) 0%, rgba(255, 244, 214, 0.55) 45%, rgba(255, 244, 214, 0) 100%),
+    radial-gradient(90% 70% at 80% 10%, rgba(226, 214, 190, 0.85) 0%, rgba(226, 214, 190, 0) 100%),
+    linear-gradient(rgb(176, 174, 164) 0%, rgba(140, 150, 152, 0.7) 45%, rgba(103, 125, 136, 0) 100%));
+  pointer-events: none;
+}
+.heroImg {
+  position: absolute;
+  top: 104px;
+  right: -44px;
+  width: 290px;
+}
+
+.panel .headline {
+  font-size: 32px;
+  line-height: 38.4px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--mealo-trt-text);
+}
+.gold {
+  color: var(--t-how-accent, var(--mealo-trt-gold));
+}
+.gold2 {
+  color: var(--t-how-accent, var(--mealo-trt-gold-2));
+}
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+.pill.pill {
+  height: 44px;
+  font-size: 14px;
+}
+@media (hover: hover) {
+  .pill.pill:hover {
+    transform: translateY(-1px);
+  }
+  .pill.pill:active {
+    transform: translateY(-1px) scale(0.98);
+  }
+}
+
+.panel .subhead {
+  margin-top: 156px;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--mealo-trt-text);
+  /* on narrow screens the line crosses the robot: a light theme sets a halo so ink text stays readable */
+  text-shadow: var(--t-how-subhead-halo, none);
+}
+
+.track {
+  margin-top: 20px;
+  padding-inline: 25px;
+}
+
+.panel .disclaimer {
+  margin-top: 40px;
+  font-size: 12px;
+  line-height: 17px;
+  letter-spacing: 0;
+  max-width: 340px;
+  padding-inline: 16px;
+}
+
+/* ---------- ProtocolBand ---------- */
+.band {
+  padding: 40px 0 100px;
+  background: var(--t-how-band, linear-gradient(rgb(46, 79, 95) 0px, rgb(27, 55, 69) 420px));
+}
+
+.billboard {
+  position: relative;
+  height: 625px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--t-how-billboard, linear-gradient(
+    rgb(51, 87, 118) 0%,
+    rgb(50, 85, 115) 35%,
+    rgb(58, 98, 129) 55%,
+    rgb(67, 105, 133) 70%,
+    rgb(92, 127, 151) 85%,
+    rgb(116, 150, 167) 100%
+  ));
+}
+
+/* the robot fills the slot of the source's single large artwork */
+.runner {
+  position: absolute;
+  bottom: 246px;
+  left: 0;
+  right: 0;
+  width: 200px;
+  margin-inline: auto;
+  pointer-events: none;
+}
+.runnerGlow {
+  position: absolute;
+  left: -30%;
+  right: -30%;
+  top: -18%;
+  bottom: -10%;
+  border-radius: 50%;
+  background: var(--t-how-runner-glow, radial-gradient(closest-side, rgba(150, 190, 214, 0.5), rgba(150, 190, 214, 0) 100%));
+}
+.runnerImg {
+  position: relative;
+  width: 100%;
+}
+
+.copy {
+  position: absolute;
+  left: 29px;
+  right: 29px;
+  bottom: 29px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.copy .copyTitle,
+.copyText {
+  font-size: 19.4px;
+  line-height: 24.7px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--t-how-copy, var(--mealo-trt-cream));
+}
+.copy .copyTitle,
+.copyText {
+  text-wrap: balance;
+}
+.copy .copyTitle {
+  max-width: 265px;
+}
+.copyText {
+  margin-top: 18px;
+  max-width: 265px;
+}
+.qualify {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 183px;
+  height: 48px;
+  margin-top: 36px;
+  padding: 0 24px;
+  border-radius: 96px;
+  background: var(--t-how-cta-bg, var(--mealo-trt-gold));
+  color: var(--t-how-cta-fg, var(--mealo-trt-navy));
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+@media (hover: hover) {
+  .qualify:hover {
+    filter: brightness(0.96);
+    transform: translateY(-1px);
+  }
+}
+.qualify:active {
+  transform: scale(0.98);
+}
+
+.legal {
+  width: 100%;
+  max-width: 305px;
+  margin: 11px auto 0;
+  font-size: 12px;
+  line-height: 17px;
+  text-align: center;
+  color: var(--t-how-legal, rgba(255, 255, 255, 0.82));
+}
+.legal p + p {
+  margin-top: 8px;
+}
+
+@media (min-width: 1024px) {
+  .section {
+    margin-block: 40px;
+  }
+  .panel {
+    padding-top: 72px;
+    padding-bottom: 48px;
+  }
+  .heroArt {
+    height: 1140px;
+    background: var(--t-how-art-lg,
+      radial-gradient(230px 230px at 86% 12%, rgba(255, 252, 240, 0.95) 0%, rgba(255, 244, 214, 0.55) 45%, rgba(255, 244, 214, 0) 100%),
+      radial-gradient(70% 60% at 82% 8%, rgba(226, 214, 190, 0.85) 0%, rgba(226, 214, 190, 0) 100%),
+      linear-gradient(rgb(176, 174, 164) 0%, rgba(140, 150, 152, 0.7) 45%, rgba(103, 125, 136, 0) 100%));
+  }
+  .heroImg {
+    top: 110px;
+    right: auto;
+    left: calc(50% - 60px);
+    width: 720px;
+  }
+  .panel .headline {
+    font-size: 57px;
+    line-height: 63px;
+  }
+  .pill.pill {
+    height: 48px;
+    font-size: 16px;
+  }
+  .panel .subhead {
+    margin-top: 423px;
+    font-size: 33px;
+    line-height: 39px;
+  }
+  .track {
+    margin-top: 87px;
+    padding-inline: max(25px, calc((100% - 1131px) / 2));
+  }
+  .panel .disclaimer {
+    margin-top: 39px;
+    font-size: 13px;
+    line-height: 18.2px;
+    max-width: 690px;
+    padding-inline: 0;
+  }
+  .band {
+    padding: 86px 0 89px;
+  }
+  .billboard {
+    height: 1469px;
+  }
+  .runner {
+    bottom: 372px;
+    width: 700px;
+  }
+  .copy {
+    left: 116px;
+    right: 102px;
+    bottom: 153px;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .copy .copyTitle,
+  .copyText {
+    font-size: 34px;
+    line-height: 43.3px;
+  }
+  .copy .copyTitle {
+    max-width: 340px;
+  }
+  .copyText {
+    margin-top: 37px;
+    max-width: 386px;
+  }
+  .qualify {
+    min-width: 233px;
+    height: 68px;
+    margin-top: 0;
+    padding: 0 36px;
+    font-size: 23px;
+  }
+  .legal {
+    max-width: 620px;
+    margin-top: 10px;
+  }
+}
+
+@media (min-width: 1181px) {
+  .container {
+    padding-inline: 0;
+  }
+}
+
+/* real imagery: the big render in the hero, a framed scene of real use under the steps */
+.heroImg[data-shot="cut"] {
+  top: 124px;
+  right: -56px;
+  width: 250px;
+  filter: drop-shadow(0 40px 40px rgba(24, 48, 40, 0.22));
+}
+.runner:has(.runnerImg[data-shot="photo"]) {
+  bottom: 262px;
+  width: min(76%, 264px);
+}
+.runnerImg[data-shot="photo"] {
+  border-radius: 20px;
+  box-shadow: 0 30px 60px rgba(16, 32, 26, 0.22);
+}
+@media (min-width: 1024px) {
+  .heroImg[data-shot="cut"] {
+    top: 96px;
+    right: auto;
+    left: calc(50% - 90px);
+    width: 760px;
+  }
+  .runner:has(.runnerImg[data-shot="photo"]) {
+    bottom: 440px;
+    width: 620px;
+  }
+  .runnerImg[data-shot="photo"] {
+    border-radius: 28px;
+  }
+}

@@ -1,0 +1,132 @@
+/* "blue" colour version, part 2 (see theme-blue.css): how, audience, caregiver, research, inquiry, standalone pages. */
+.mealo[data-theme="blue"] {
+  /* how: soft sage world with ink text; the steps billboard is a near-white card on the sage band */
+  --t-how-panel: linear-gradient(var(--b-sage-2) 40%, #d6e4d9 75%, var(--b-sage-3) 92%);
+  --t-how-art:
+    radial-gradient(150px 150px at 82% 16%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.5) 45%, rgba(255, 255, 255, 0) 100%),
+    radial-gradient(90% 70% at 80% 10%, rgba(241, 246, 242, 0.9) 0%, rgba(241, 246, 242, 0) 100%),
+    linear-gradient(#eef4ef 0%, rgba(228, 237, 230, 0.7) 45%, rgba(228, 237, 230, 0) 100%);
+  --t-how-art-lg:
+    radial-gradient(230px 230px at 86% 12%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.5) 45%, rgba(255, 255, 255, 0) 100%),
+    radial-gradient(70% 60% at 82% 8%, rgba(241, 246, 242, 0.9) 0%, rgba(241, 246, 242, 0) 100%),
+    linear-gradient(#eef4ef 0%, rgba(228, 237, 230, 0.7) 45%, rgba(228, 237, 230, 0) 100%);
+  --t-how-band: linear-gradient(var(--b-sage-3) 0px, #c2d6c8 420px);
+  --t-how-billboard: linear-gradient(#f6faf7 0%, #edf4ef 100%);
+  --t-how-runner-glow: radial-gradient(closest-side, rgba(207, 223, 211, 0.9), rgba(207, 223, 211, 0) 100%);
+  --t-how-step-bg: rgba(43, 90, 69, 0.09);
+  --t-how-step-ring: rgba(43, 90, 69, 0.1);
+  --t-how-step-fg: #24493a;
+  --t-how-icon: var(--b-sage-mid);
+  --t-how-icon-accent: var(--b-brand);
+  --t-how-accent: var(--b-brand);
+  --t-how-subhead-halo: 0 0 1px #f1f6f2, 0 0 2px #f1f6f2, 0 0 3px #f1f6f2, 0 0 4px #f1f6f2, 0 0 5px #f1f6f2, 0 0 7px #f1f6f2, 0 0 10px #f1f6f2, 0 0 14px #f1f6f2;
+  --t-how-pill-bg: var(--b-brand);
+  --t-how-pill-fg: #fff;
+  --t-how-cta-bg: var(--b-brand);
+  --t-how-cta-fg: #fff;
+  --t-how-copy: var(--b-ink);
+  --t-how-legal: rgba(11, 18, 32, 0.7);
+  --t-how-card: rgba(255, 255, 255, 0.62);
+  --t-how-card-hover: rgba(255, 255, 255, 0.86);
+  --t-how-chip-bg: rgba(43, 90, 69, 0.12);
+  --t-how-chip-fg: #24493a;
+  --t-how-new-bg: var(--b-amber-soft);
+  --t-how-new-fg: var(--b-amber-ink);
+  --t-how-rule: rgba(11, 18, 32, 0.14);
+  --t-how-sub: rgba(11, 18, 32, 0.68);
+  --t-how-price: rgba(11, 18, 32, 0.8);
+  --t-how-focus: var(--b-brand);
+
+  /* audience: lavender-grey world, ink type, KAIST-blue accent word */
+  --t-aud-hero:
+    radial-gradient(60% 46% at 72% 44%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, var(--b-lav-3) 0%, #dedcee 46%, #e9e7f3 68%, var(--b-lav-1) 100%);
+  --t-aud-hero-fade: linear-gradient(180deg, rgba(244, 243, 249, 0), var(--b-lav-1));
+  --t-aud-title: var(--b-lav-ink);
+  --t-aud-title-accent: var(--b-brand);
+  --t-aud-new-title: var(--b-lav-ink);
+  --t-aud-chip-bg: rgba(42, 39, 80, 0.08);
+  --t-aud-chip-fg: var(--b-lav-deep);
+  --t-aud-pill-bg: var(--b-brand);
+  --t-aud-pill-fg: #fff;
+  --t-aud-glass-bg: rgba(42, 39, 80, 0.08);
+  --t-aud-tile-pill-bg: var(--b-brand);
+  --t-aud-tile-pill-fg: #fff;
+  --t-aud-eye: #c9c4ff;
+  --t-aud-tone-teal: linear-gradient(180deg, #4f8267, var(--b-sage-deep));
+  --t-aud-tone-brown: linear-gradient(180deg, #5b7392, #34495f);
+  --t-aud-tone-navy: linear-gradient(180deg, #3f6aa8, #274a7d);
+  --t-aud-tone-peach: linear-gradient(180deg, #876a93, #5a4366);
+  --t-aud-tone-maroon: linear-gradient(180deg, #6a63a8, var(--b-lav-deep));
+  --t-aud-ring: linear-gradient(180deg, rgba(42, 39, 80, 0.25), rgba(42, 39, 80, 0));
+  --t-aud-ring-photo: var(--b-lav-2);
+  --t-aud-stamp: var(--b-lav-ink);
+  --t-aud-check: var(--b-lav-deep);
+  --t-aud-thumb: #c9c4ff;
+  --t-aud-glow: radial-gradient(closest-side, rgba(213, 210, 232, 0.95), rgba(213, 210, 232, 0.45) 45%, rgba(213, 210, 232, 0) 100%);
+
+  /* caregiver web: misty sky surround for the white device, deep-blue ink */
+  --t-cg-ink: #0f2747;
+  --t-cg-bg: linear-gradient(#cddcf0 50%, #e2ebf7);
+  --t-cg-hero: linear-gradient(rgba(205, 220, 240, 0) 50%, #cddcf0), radial-gradient(#eaf1fa 20%, #b4c9e6);
+  --t-cg-fade: linear-gradient(rgba(205, 220, 240, 0), #cddcf0 75%);
+  --t-cg-tile: rgba(255, 255, 255, 0.42);
+  --t-cg-tile-hover: rgba(255, 255, 255, 0.55);
+  --t-cg-row: rgba(15, 39, 71, 0.2);
+  --t-cg-marker-ring: rgba(15, 39, 71, 0.45);
+  --t-cg-marker: rgba(15, 39, 71, 0.88);
+  --t-cg-orbit: rgba(255, 255, 255, 0.9);
+  --t-cg-orbit-glow: rgba(255, 255, 255, 0.7);
+  --t-cg-halo: radial-gradient(closest-side, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.5) 55%, rgba(255, 255, 255, 0) 100%);
+  --t-cg-badge-shadow: rgba(15, 39, 71, 0.18);
+  --t-cg-note: rgba(11, 18, 32, 0.72);
+  --t-cg-note-badge: rgba(15, 39, 71, 0.1);
+  --t-cg-pill-bg: var(--b-brand);
+  --t-cg-pill-fg: #fff;
+  --t-cg-pill2-bg: #fff;
+  --t-cg-pill2-fg: var(--b-brand);
+  --t-cg-tabs-bg: rgba(15, 39, 71, 0.1);
+  --t-cg-tab-fg: #0f2747;
+  --t-cg-tab-hover: rgba(15, 39, 71, 0.08);
+  --t-cg-preview-note: rgba(15, 39, 71, 0.78);
+  --t-cg-device-shadow: rgba(15, 39, 71, 0.35);
+
+  /* research: white strip, cool grey-blue cards, blue accents */
+  --t-res-card: linear-gradient(#eef2f7 37.45%, #9db6d8 414.86%);
+  --t-res-badge-ring: rgba(0, 65, 145, 0.35);
+
+  /* inquiry / closing card: the second (and last) blue block, softened; amber submit as the single warm accent */
+  --t-inq-bg:
+    radial-gradient(60% 80% at 68% 46%, #4f7fbd, rgba(79, 127, 189, 0) 70%),
+    linear-gradient(120deg, #1f4a85, #2a5c9e 55%, #1f4a85);
+  --t-inq-overlay: rgba(10, 25, 50, 0.12);
+  --t-inq-submit-bg: var(--b-amber);
+  --t-inq-submit-fg: #3a2a00;
+  --t-inq-submit-hover: #ffe2a6;
+  --t-inq-eye: #8fd6ff;
+  --t-inq-led-b: #ffd98a;
+
+  /* standalone pages */
+  --t-page-hero-dark: radial-gradient(70% 60% at 50% 70%, var(--b-slate), rgba(61, 88, 124, 0) 70%), var(--b-deep);
+  --t-page-pill-bg: #fff;
+  --t-page-pill-fg: var(--b-brand);
+  --t-band-navy: linear-gradient(var(--b-sage-2), var(--b-sage-3));
+  --t-band-navy-ink: var(--b-ink);
+  --t-band-glass: rgba(255, 255, 255, 0.62);
+  --t-band-glass-num: var(--b-brand);
+  --t-contact-card: radial-gradient(60% 50% at 20% 90%, var(--b-slate), rgba(61, 88, 124, 0) 70%), var(--b-deep);
+  --t-contact-dim: rgba(255, 255, 255, 0.84);
+  --t-form-submit-bg: var(--b-brand);
+  --t-form-submit-hover: var(--b-brand-press);
+  --t-faq-icon-open: var(--b-brand);
+  --t-faq-toc-hover: #dfe8f3;
+}
+
+/* light sections: the translucent "glass" pill and the small disclaimer flip to ink */
+.mealo[data-theme="blue"] :is(#how, #audience, #caregiver) {
+  --t-glass-bg: rgba(11, 18, 32, 0.07);
+  --t-glass-bg-hover: rgba(11, 18, 32, 0.12);
+  --t-glass-fg: var(--b-ink);
+  --t-disc: rgba(11, 18, 32, 0.68);
+  --t-disc-toggle: rgba(11, 18, 32, 0.8);
+}

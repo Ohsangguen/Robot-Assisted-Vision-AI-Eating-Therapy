@@ -1,0 +1,268 @@
+{
+ "_doc": "음식 DB. 각 항목: 경도 등급 tier(0 없음,1 매우 부드러움,2 부드러움,3 보통,4 질김,5 단단함), base = 12 mL 기준 목표 저작 수, prompt = CLIP 제로샷 영문 설명, portion_ml = 손으로 먹는 음식의 한 입 부피(없으면 숟가락 12 mL), yolo = 커스텀 YOLO 클래스명(있을 때). 임상 자문에 따라 수정하는 파일. ref = 문헌에서 잰 한 입 양(g)과 삼키기까지의 저작 수(건강한 성인 평균). line 이 있으면 저작 수 = a + b·g. ref 가 없는 음식은 base 를 쓴다(출처 미확정). ref.amount = 'power' 이면 양에 따른 횟수를 (g/g_ref)^0.74 로 옮긴다(Lucas & Luke 1984, 땅콩: 양이 2배면 분쇄 속도 40% 감소). 없으면 밥의 직선 비율. ref.d50_mm = 건강한 성인이 삼키기 직전의 중앙 입자 크기(목표 덩이 상태).",
+ "min_prob": 0.3,
+ "vote_frames": 3,
+ "foods": {
+  "죽": {
+   "tier": 1,
+   "base": 8,
+   "prompt": "a spoonful of rice porridge (juk)",
+   "ref": {
+    "g": 8.0,
+    "chews": 17.6,
+    "src": "Kang 2016 (한국 젊은 성인 15명, 죽 8 g). Forde 2017 의 흰죽은 5 g 에 1.0회로 크게 다름 — 죽의 되기에 따라 달라짐",
+    "conf": "낮음"
+   }
+  },
+  "두부": {
+   "tier": 1,
+   "base": 8,
+   "prompt": "a piece of soft tofu",
+   "ref": {
+    "g": 8.1,
+    "chews": 7.1,
+    "src": "Forde 2017 (싱가포르 12명, 표 2) 연두부",
+    "conf": "중"
+   }
+  },
+  "요거트": {
+   "tier": 1,
+   "base": 6,
+   "prompt": "a spoonful of yogurt"
+  },
+  "계란찜": {
+   "tier": 1,
+   "base": 8,
+   "prompt": "steamed egg custard gyeranjjim"
+  },
+  "밥": {
+   "tier": 2,
+   "base": 15,
+   "prompt": "a spoonful of cooked white rice",
+   "ref": {
+    "g": 9.5,
+    "chews": 20.3,
+    "src": "Yoshimura 2022 (일본 성인 365명, 주먹밥 100 g 을 평소대로: 한 입 약 9.5 g 에 약 20.3회 — 총 횟수 ÷ 베어 문 횟수로 계산한 값). 양에 따른 증가는 Kitte 2017 의 비율. 실험실에서 밥만 따로 잰 값(Kitte 10 g 34.5회, Choy 6.2 g 30.3회)은 이보다 높다",
+    "conf": "중"
+   }
+  },
+  "계란": {
+   "tier": 2,
+   "base": 12,
+   "prompt": "a piece of cooked egg",
+   "ref": {
+    "g": 8.9,
+    "chews": 24.0,
+    "src": "Forde 2017 (싱가포르 12명, 표 2) 삶은 달걀. 삼키기 직전 중앙 입자: 삶은 달걀 흰자 2.29 mm(4 g, 14.3회) — Jalabert-Malbos 2007 (프랑스 정상 치열 성인 10명, 평균 36세, 표 2·그림 3, 원문 확인)",
+    "conf": "중",
+    "d50_mm": 2.29
+   }
+  },
+  "바나나": {
+   "tier": 2,
+   "base": 10,
+   "prompt": "a piece of banana",
+   "portion_ml": 10
+  },
+  "빵": {
+   "tier": 2,
+   "base": 15,
+   "prompt": "a piece of bread",
+   "ref": {
+    "g": 5.0,
+    "chews": 30.3,
+    "src": "Forde 2017 (싱가포르 12명, 표 2) 식빵",
+    "conf": "중"
+   }
+  },
+  "감자": {
+   "tier": 2,
+   "base": 14,
+   "prompt": "a piece of boiled potato",
+   "ref": {
+    "g": 8.5,
+    "chews": 26.6,
+    "src": "Forde 2017 (싱가포르 12명, 표 2) 통감자",
+    "conf": "중"
+   }
+  },
+  "생선": {
+   "tier": 3,
+   "base": 18,
+   "prompt": "a piece of cooked fish",
+   "ref": {
+    "g": 8.1,
+    "chews": 12.7,
+    "src": "Forde 2017 (싱가포르 12명, 표 2) 생선 살",
+    "conf": "중"
+   }
+  },
+  "김치": {
+   "tier": 3,
+   "base": 20,
+   "prompt": "a piece of kimchi",
+   "ref": {
+    "g": null,
+    "chews": 34.7,
+    "src": "Park 2022 (한국 65~85세 여성 24명, 깍두기 1.5 cm 한 조각, 무게 기재 없음). 배추김치 자료는 없음",
+    "conf": "낮음"
+   }
+  },
+  "나물": {
+   "tier": 3,
+   "base": 20,
+   "prompt": "seasoned vegetables namul",
+   "ref": {
+    "g": 8.6,
+    "chews": 20.9,
+    "src": "Forde 2017 (싱가포르 12명, 표 2) 청경채 (나물 자료는 없음)",
+    "conf": "낮음"
+   }
+  },
+  "면": {
+   "tier": 3,
+   "base": 18,
+   "prompt": "noodles on chopsticks",
+   "ref": {
+    "g": 8.2,
+    "chews": 24.2,
+    "src": "Forde 2017 (싱가포르 12명, 표 2) 우동",
+    "conf": "중"
+   }
+  },
+  "어묵": {
+   "tier": 3,
+   "base": 18,
+   "prompt": "a piece of fish cake eomuk",
+   "ref": {
+    "g": 11.9,
+    "chews": 30.2,
+    "src": "Forde 2017 (싱가포르 12명, 표 2) 어묵볼",
+    "conf": "중"
+   }
+  },
+  "과자": {
+   "tier": 3,
+   "base": 15,
+   "prompt": "a cookie or cracker",
+   "portion_ml": 8
+  },
+  "고기": {
+   "tier": 4,
+   "base": 30,
+   "prompt": "a piece of grilled meat",
+   "ref": {
+    "g": 6.9,
+    "chews": 33.2,
+    "src": "Forde 2017 (싱가포르 12명, 표 2) 구운 삼겹살 (스테이크는 6.3 g 에 39.0회). 삼키기 직전 중앙 입자: 닭가슴살 1.60 mm(3~4 g, 25.2회), 햄 1.28 mm(23.9회) — Jalabert-Malbos 2007 (프랑스 정상 치열 성인 10명, 평균 36세, 표 2·그림 3, 원문 확인)",
+    "conf": "중",
+    "d50_mm": 1.6,
+    "amount": "power"
+   }
+  },
+  "대창": {
+   "tier": 4,
+   "base": 30,
+   "prompt": "grilled beef intestine daechang"
+  },
+  "오징어": {
+   "tier": 4,
+   "base": 32,
+   "prompt": "a piece of squid",
+   "ref": {
+    "g": 6.1,
+    "chews": 44.3,
+    "src": "Forde 2017 (싱가포르 12명, 표 2) 삶은 오징어",
+    "conf": "중",
+    "amount": "power"
+   }
+  },
+  "떡": {
+   "tier": 4,
+   "base": 30,
+   "prompt": "a piece of chewy rice cake tteok",
+   "portion_ml": 15,
+   "ref": {
+    "g": 8.2,
+    "chews": 45.0,
+    "src": "Forde 2017 (싱가포르 12명, 표 2) 떡 (Choy 2021: 10.6 g 에 49.2회)",
+    "conf": "중",
+    "amount": "power"
+   }
+  },
+  "사과": {
+   "tier": 4,
+   "base": 25,
+   "prompt": "a slice of apple",
+   "portion_ml": 12,
+   "ref": {
+    "g": 8.6,
+    "chews": 26.6,
+    "src": "Forde 2017 (싱가포르 12명, 표 2) 생사과",
+    "conf": "중",
+    "amount": "power"
+   }
+  },
+  "견과": {
+   "tier": 5,
+   "base": 35,
+   "prompt": "nuts",
+   "portion_ml": 5,
+   "ref": {
+    "g": 3.5,
+    "chews": 27.2,
+    "d50_mm": 0.82,
+    "amount": "power",
+    "src": "Jalabert-Malbos 2007 (프랑스 정상 치열 성인 10명, 평균 36세, 표 2·그림 3, 원문 확인) 볶은 땅콩 3.5 g: 27.2 ± 5.2회, 삼키기 직전 중앙 입자 0.82 mm. (Forde 2017 은 1.2 g 에 15.1회)",
+    "conf": "중"
+   }
+  },
+  "당근": {
+   "tier": 5,
+   "base": 35,
+   "prompt": "a piece of raw carrot",
+   "ref": {
+    "g": 4.0,
+    "chews": 33.6,
+    "d50_mm": 1.9,
+    "amount": "power",
+    "src": "Jalabert-Malbos 2007 (프랑스 정상 치열 성인 10명, 평균 36세, 표 2·그림 3, 원문 확인) 생당근 4 g: 33.6 ± 10.3회, 1.90 mm. (Forde 2017 은 4.8 g 에 40.5회)",
+    "conf": "중"
+   }
+  },
+  "샤인머스켓": {
+   "tier": 2,
+   "base": 12,
+   "prompt": "a green shine muscat grape held by fingers",
+   "portion_ml": 10
+  },
+  "포도": {
+   "tier": 2,
+   "base": 12,
+   "prompt": "a purple grape held by fingers",
+   "portion_ml": 6
+  },
+  "딸기": {
+   "tier": 1,
+   "base": 8,
+   "prompt": "a strawberry held by fingers",
+   "portion_ml": 15
+  },
+  "귤": {
+   "tier": 2,
+   "base": 10,
+   "prompt": "a tangerine segment held by fingers",
+   "portion_ml": 8
+  },
+  "빈 숟가락": {
+   "tier": 0,
+   "base": 0,
+   "prompt": "an empty spoon"
+  },
+  "빈 입": {
+   "tier": 0,
+   "base": 0,
+   "prompt": "a person's mouth with no food and no spoon"
+  }
+ }
+}

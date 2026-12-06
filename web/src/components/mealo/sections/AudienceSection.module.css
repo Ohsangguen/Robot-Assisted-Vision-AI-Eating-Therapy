@@ -1,0 +1,781 @@
+/* Audience bento (cream world): desktop measured at 1425 wide, mobile at 390. */
+
+.section {
+  position: relative;
+  overflow: hidden;
+  margin-block: 40px;
+  border-radius: var(--mealo-radius);
+  background: var(--mealo-pep-bg);
+  color: var(--mealo-pep-brown);
+  padding-bottom: 32px;
+}
+
+.inner {
+  position: relative;
+  width: min(1040px, 100% - 64px);
+  margin-inline: auto;
+}
+
+.hero {
+  position: relative;
+  height: 860px;
+  padding-top: 286px;
+}
+.chips {
+  display: flex;
+  gap: 8px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px;
+  border-radius: 7px;
+  background: var(--t-aud-chip-bg, rgba(255, 255, 255, 0.14));
+  color: var(--t-aud-chip-fg, var(--mealo-lime));
+  font-family: var(--font-hims-mono);
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: 0.04px;
+  text-transform: uppercase;
+}
+.headRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 30px;
+}
+.heroTitle {
+  font-size: 119px;
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--t-aud-title, #fff);
+}
+.heroTitle span {
+  display: block;
+  color: var(--t-aud-title-accent, var(--mealo-lime));
+}
+.heroButtons {
+  display: flex;
+  gap: 10px;
+  padding-bottom: 20px;
+}
+.newTitle {
+  position: absolute;
+  left: 0;
+  top: 819px;
+  font-size: 33px;
+  line-height: 36px;
+  font-weight: 500;
+  letter-spacing: -0.33px;
+  color: var(--t-aud-new-title, #fff);
+}
+
+/* Product cards */
+.cards {
+  position: relative;
+  display: flow-root;
+  margin-top: 35px;
+}
+/* vertical room so the reveal slide / hover lift is not clipped by the track's overflow */
+.track {
+  padding-block: 32px;
+  margin-block: -32px;
+}
+.card {
+  position: relative;
+  display: block;
+  width: 320px;
+  height: 389px;
+  padding: 14px;
+  border-radius: 24px;
+  background: linear-gradient(rgba(255, 255, 255, 0.2), #fff);
+  color: var(--mealo-pep-brown);
+}
+.cardArt {
+  display: block;
+  margin: 16px auto 0;
+  width: 210px;
+  height: 210px;
+}
+.cardName {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 267px;
+  display: flex;
+  align-items: flex-end;
+  height: 63px;
+  font-size: 28px;
+  line-height: 31.5px;
+  font-weight: 500;
+  letter-spacing: -0.28px;
+}
+.cardPrice {
+  position: absolute;
+  left: 14px;
+  top: 330px;
+  font-size: 13px;
+  line-height: 16.94px;
+  letter-spacing: 0.3px;
+}
+.cardType {
+  position: absolute;
+  left: 14px;
+  top: 353px;
+  font-family: var(--font-hims-mono);
+  font-size: 11px;
+  line-height: 13.5px;
+  text-transform: uppercase;
+}
+
+.disclaimer {
+  position: relative;
+  margin-top: 48px;
+  padding-inline: 16px;
+}
+
+/* Bento tiles */
+.tiles {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: min(1100px, 100% - 16px);
+  margin: 24px auto 0;
+}
+.tile {
+  position: relative;
+  overflow: hidden;
+  min-height: 844px;
+  border-radius: 24px;
+  background: linear-gradient(rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.8));
+  text-align: center;
+}
+.tileTitle {
+  font-size: 48px;
+  line-height: 1.12;
+  font-weight: 500;
+  letter-spacing: -0.48px;
+  color: var(--mealo-pep-brown);
+}
+.tileButton {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+/* Focus tile */
+.focusTile {
+  padding: 50px 0 20px;
+}
+.coverflow {
+  position: relative;
+  height: 414px;
+  margin-top: 94px;
+}
+.focusCard {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 317px;
+  height: 414px;
+  margin-left: -158.5px;
+  overflow: hidden;
+  border-radius: 24px;
+  color: #fff;
+  text-align: center;
+  transform: translateX(calc(var(--o) * 117%)) translateY(calc(var(--d) * 15.5%)) scale(calc(1 - var(--d) * 0.07));
+  transition: transform 0.5s ease;
+  will-change: transform;
+}
+.focusCardStatic {
+  transition: none;
+}
+.o0 {
+  --o: 0;
+  --d: 0;
+  z-index: 3;
+}
+.o1 {
+  --o: 1;
+  --d: 1;
+  z-index: 2;
+}
+.oMinus1 {
+  --o: -1;
+  --d: 1;
+  z-index: 2;
+}
+.o2 {
+  --o: 2;
+  --d: 2;
+  z-index: 1;
+}
+.oMinus2 {
+  --o: -2;
+  --d: 2;
+  z-index: 1;
+}
+.focusTitle {
+  position: relative;
+  padding: 30px 20px 0;
+  font-size: 28px;
+  line-height: 31.5px;
+  font-weight: 500;
+  letter-spacing: -0.28px;
+  color: #fff;
+}
+.ingredients {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  gap: 22px;
+  padding: 0 0 22px 24px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-align: left;
+}
+.ingredient {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+.thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.35);
+}
+.ingredientName {
+  display: block;
+  font-size: 13px;
+  line-height: 1.2;
+  font-weight: 500;
+}
+.ingredientType {
+  display: block;
+  font-family: var(--font-hims-mono);
+  font-size: 11px;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.caption {
+  max-width: 440px;
+  margin: 68px auto 0;
+  font-size: 13px;
+  line-height: 16.94px;
+  letter-spacing: 0.3px;
+}
+
+/* Quality tile */
+.qualityTile {
+  padding-bottom: 84px;
+}
+.qualityArt {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 546 / 560;
+  overflow: hidden;
+}
+.ring {
+  position: absolute;
+  left: 15.6%;
+  top: 32.3%;
+  width: 28.75%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--t-aud-ring, linear-gradient(180deg, rgba(67, 33, 27, 0.3), rgba(67, 33, 27, 0)));
+  padding: 8.6%;
+}
+.ringPhoto {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--t-aud-ring-photo, rgb(226, 222, 214));
+}
+.check {
+  position: absolute;
+  left: 0;
+  top: 17%;
+  width: 30.6%;
+  height: auto;
+}
+.stamp {
+  position: absolute;
+  right: 22%;
+  top: 23%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 87px;
+  color: var(--t-aud-stamp, #43211b);
+  font-family: var(--font-hims-mono);
+  font-size: 9px;
+  line-height: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.stampStars {
+  display: flex;
+  gap: 6px;
+  font-size: 8px;
+  line-height: 10px;
+  letter-spacing: 0;
+}
+.stampStars span:first-child,
+.stampStars span:last-child {
+  transform: translateY(3px);
+}
+.stampStarsBottom span:first-child,
+.stampStarsBottom span:last-child {
+  transform: translateY(-3px);
+}
+.qualityTitle {
+  max-width: 366px;
+  margin: 36px auto 0;
+}
+
+@media (max-width: 1100px) {
+  .tile {
+    min-height: 0;
+  }
+  .qualityTile {
+    padding-bottom: 60px;
+  }
+}
+
+@media (max-width: 740px) {
+  .section {
+    margin-block: 24px;
+    padding-bottom: 40px;
+  }
+  .section :global(.mealo-pill) {
+    height: 44px;
+    font-size: 14px;
+  }
+  .hero {
+    height: 501px;
+    padding-top: 90px;
+  }
+  .chip {
+    padding: 6px;
+    font-size: 14px;
+    line-height: 1;
+  }
+  .headRow {
+    display: block;
+    margin-top: 24px;
+  }
+  .heroTitle {
+    font-size: 50px;
+    letter-spacing: -0.5px;
+  }
+  .heroButtons {
+    gap: 8px;
+    margin-top: 32px;
+    padding-bottom: 0;
+  }
+  .newTitle {
+    top: 444px;
+    font-size: 22px;
+    line-height: 25.6px;
+    font-weight: 500;
+  }
+  .cards {
+    margin-top: 0;
+  }
+  .card {
+    width: 260px;
+    height: 316px;
+  }
+  .cardArt {
+    margin-top: 15px;
+    width: 165px;
+    height: 165px;
+  }
+  .cardName {
+    top: 214px;
+    height: 47px;
+    font-size: 20px;
+    line-height: 23.5px;
+    font-weight: 500;
+  }
+  .cardPrice {
+    top: 262px;
+    font-size: 12px;
+    line-height: 15.75px;
+  }
+  .cardType {
+    top: 284px;
+  }
+  .disclaimer {
+    margin-top: 40px;
+  }
+  .tiles {
+    grid-template-columns: 1fr;
+  }
+  .tileTitle {
+    font-size: 28px;
+    line-height: 31.5px;
+    font-weight: 500;
+  }
+  .focusTile {
+    padding: 40px 0 16px;
+  }
+  .coverflow {
+    height: 272px;
+    margin-top: 68px;
+  }
+  .focusCard {
+    width: 208px;
+    height: 272px;
+    margin-left: -104px;
+  }
+  .focusTitle {
+    padding-top: 24px;
+    font-size: 22px;
+    line-height: 25.6px;
+    font-weight: 500;
+  }
+  .ingredients {
+    gap: 18px;
+    padding: 0 0 18px 20px;
+  }
+  .ingredientName {
+    font-size: 12px;
+  }
+  .caption {
+    max-width: 327px;
+    margin-top: 42px;
+    font-size: 12px;
+    line-height: 15.75px;
+  }
+  .qualityTile {
+    padding: 13px 0 36px;
+  }
+  .qualityTitle {
+    max-width: 240px;
+    margin-top: 18px;
+  }
+  .tileButton {
+    margin-top: 16px;
+  }
+  .stamp {
+    width: 74px;
+    font-size: 8px;
+    line-height: 10px;
+  }
+}
+
+/* ---------- motion ---------- */
+.cardArt {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  .card:hover .cardArt {
+    transform: scale(1.05);
+  }
+  .o0:hover {
+    transform: translateX(0) translateY(0) scale(1.02);
+  }
+}
+
+/* Quality tile: vial + badge + stamp drift together */
+.vial,
+.ring,
+.stamp {
+  animation: floatVial 6s ease-in-out infinite;
+}
+@keyframes floatVial {
+  0%,
+  100% {
+    transform: translateY(-6px);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+/* ---------- hero slot: sky gradient + robot drawing where the reference has a photo ---------- */
+.heroImage {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1180px;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--t-aud-hero,
+    radial-gradient(60% 46% at 72% 44%, rgba(228, 255, 139, 0.22), rgba(228, 255, 139, 0) 70%),
+    linear-gradient(180deg, rgb(104, 158, 152) 0%, rgb(124, 172, 163) 46%, rgb(164, 196, 180) 68%, var(--mealo-pep-bg) 100%));
+}
+.heroRobot {
+  --robot-eye: var(--t-aud-eye);
+  --robot-led-a: var(--t-aud-eye);
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  width: 560px;
+  height: auto;
+  margin-left: 140px;
+}
+.heroImage::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 420px;
+  background: var(--t-aud-hero-fade, linear-gradient(180deg, rgba(251, 246, 234, 0), var(--mealo-pep-bg)));
+}
+
+.cardItem {
+  scroll-margin-top: 96px;
+}
+.cardArt {
+  display: block;
+  margin: 28px auto 0;
+  width: 210px;
+  height: auto;
+}
+.note {
+  max-width: 690px;
+  margin-inline: auto;
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-align: center;
+  color: rgba(0, 0, 0, 0.65);
+}
+
+/* coverflow cards: colour worlds from the page palette instead of photos */
+.focusBg {
+  position: absolute;
+  inset: 0;
+}
+.focusBg[data-tone="teal"] {
+  background: var(--t-aud-tone-teal, linear-gradient(180deg, rgb(86, 138, 133), rgb(42, 84, 84)));
+}
+.focusBg[data-tone="brown"] {
+  background: var(--t-aud-tone-brown, linear-gradient(180deg, rgb(120, 86, 58), var(--mealo-wl-bg)));
+}
+.focusBg[data-tone="navy"] {
+  background: var(--t-aud-tone-navy, linear-gradient(180deg, rgb(62, 108, 140), var(--mealo-sex-bg)));
+}
+.focusBg[data-tone="peach"] {
+  background: var(--t-aud-tone-peach, linear-gradient(180deg, var(--mealo-labs-bg-1), rgb(150, 98, 72)));
+}
+.focusBg[data-tone="maroon"] {
+  background: var(--t-aud-tone-maroon, linear-gradient(180deg, rgb(150, 84, 80), var(--mealo-pep-brown)));
+}
+.focusBg img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.focusBg[data-photo]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.05) 40%, rgba(0, 0, 0, 0.6));
+}
+.focusRobot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 78%;
+  height: auto;
+  transform: translate(-50%, -42%);
+}
+.thumb::before {
+  content: "";
+  width: 12px;
+  height: 6px;
+  border-radius: 6px;
+  background: var(--t-aud-thumb, var(--mealo-lime));
+}
+
+/* quality tile art */
+.glowDisc {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  width: 96%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--t-aud-glow, radial-gradient(closest-side, rgba(228, 255, 139, 0.95), rgba(228, 255, 139, 0.45) 45%, rgba(228, 255, 139, 0) 100%));
+  pointer-events: none;
+}
+.vial {
+  position: absolute;
+  left: 14%;
+  top: 14%;
+  width: 72%;
+  height: auto;
+}
+.ringPhoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 740px) {
+  .heroImage {
+    height: 844px;
+  }
+  .heroRobot {
+    top: 318px;
+    width: 270px;
+    margin-left: -135px;
+  }
+  /* taller than the reference's 501px so the robot sits between the buttons and the card row */
+  .hero {
+    height: 641px;
+  }
+  .newTitle {
+    top: 584px;
+  }
+  .heroImage::after {
+    height: 300px;
+  }
+  .cardArt {
+    margin-top: 22px;
+    width: 165px;
+  }
+}
+.stamp {
+  right: 7%;
+  top: 9%;
+  width: 104px;
+  font-family: var(--font-mealo);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  letter-spacing: 0;
+}
+
+/* ---------- real imagery ---------- */
+/* section hero: two scenes of real use as overlapping prints */
+.heroShots {
+  position: absolute;
+  top: 340px;
+  left: 50%;
+  width: 310px;
+  height: 236px;
+  margin-left: -155px;
+}
+.heroShotA,
+.heroShotB {
+  position: absolute;
+  border: 4px solid #fff;
+  border-radius: 18px;
+  box-shadow: 0 26px 50px rgba(30, 24, 60, 0.28);
+}
+.heroShotA {
+  right: 0;
+  top: 0;
+  width: 78%;
+  transform: rotate(2.5deg);
+}
+.heroShotB {
+  left: 0;
+  bottom: 0;
+  width: 54%;
+  transform: rotate(-4deg);
+}
+@media (min-width: 741px) {
+  .heroShots {
+    top: 58px;
+    width: min(540px, calc(50% - 150px));
+    height: auto;
+    aspect-ratio: 560 / 430;
+    margin-left: 136px;
+  }
+  .heroShotA,
+  .heroShotB {
+    border-width: 6px;
+    border-radius: 26px;
+  }
+}
+
+/* setting cards: one image slot for cut-outs (contained) and photo panels (cover) */
+.cardArt[data-shot] {
+  width: 100%;
+  height: 196px;
+  margin: 24px auto 0;
+}
+.cardArt[data-shot="cut"] {
+  object-fit: contain;
+  padding: 6px 28px 0;
+  filter: drop-shadow(0 14px 16px rgba(10, 18, 34, 0.2));
+}
+.cardArt[data-shot="photo"] {
+  display: block;
+  margin-top: 0;
+  height: 220px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+.imageNote {
+  margin-top: 6px;
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+/* coverflow cards with a cut-out on the colour world */
+.focusBg .focusRobot[data-shot="cut"] {
+  inset: 50% auto auto 50%;
+  height: auto;
+  object-fit: contain;
+  width: 84%;
+  transform: translate(-50%, -38%);
+  filter: drop-shadow(0 22px 26px rgba(0, 0, 0, 0.35));
+}
+
+.vial[data-shot="cut"] {
+  left: 13%;
+  top: 25%;
+  width: 84%;
+  filter: drop-shadow(0 26px 30px rgba(20, 24, 60, 0.24));
+}
+
+@media (max-width: 740px) {
+  .cardArt[data-shot] {
+    height: 150px;
+    margin-top: 20px;
+  }
+  .cardArt[data-shot="photo"] {
+    margin-top: 0;
+    height: 172px;
+  }
+}
+
+/* coverflow photo card: the scene sits as a framed print under the title instead of filling the card */
+.focusBg[data-photo] img {
+  inset: 104px 14px auto;
+  width: calc(100% - 28px);
+  height: auto;
+  aspect-ratio: 3 / 2;
+  border-radius: 14px;
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.28);
+}
+.focusBg[data-photo]::after {
+  display: none;
+}
+@media (max-width: 740px) {
+  .focusBg[data-photo] img {
+    inset: 82px 10px auto;
+    width: calc(100% - 20px);
+    border-radius: 10px;
+  }
+}

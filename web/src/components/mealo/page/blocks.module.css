@@ -1,0 +1,263 @@
+/* Shared blocks for the standalone pages, in the landing's type scale and colour worlds. */
+
+/* ---------- hero ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 40px;
+  padding: 56px 16px 0;
+  border-radius: 0 0 var(--mealo-radius) var(--mealo-radius);
+  background: var(--mealo-cream);
+  color: var(--mealo-ink-89);
+  text-align: center;
+}
+.hero[data-tone="brown"] {
+  border-radius: var(--mealo-radius);
+  background: var(--t-page-hero-dark, radial-gradient(70% 60% at 50% 70%, rgb(124, 92, 56), rgba(124, 92, 56, 0) 70%), var(--mealo-wl-bg));
+  color: #fff;
+}
+.hero[data-solo] {
+  padding-bottom: 72px;
+}
+.heroChip {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 9px;
+  border-radius: 7px;
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--mealo-maroon);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+}
+.hero[data-tone="brown"] .heroChip {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--mealo-wl-accent);
+}
+.heroTitle {
+  margin-top: 20px;
+  font-size: 57px;
+  line-height: 64px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  white-space: pre-line;
+}
+.heroTitle em {
+  font-style: normal;
+  color: var(--mealo-maroon);
+}
+.hero[data-tone="brown"] .heroTitle em {
+  color: var(--mealo-wl-accent);
+}
+.heroLede {
+  max-width: 480px;
+  margin: 24px auto 0;
+  font-size: 19px;
+  line-height: 1.4;
+  color: var(--mealo-ink-54);
+}
+.hero[data-tone="brown"] .heroLede {
+  color: rgba(255, 255, 255, 0.8);
+}
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 32px;
+}
+.heroMedia {
+  margin-top: 40px;
+}
+
+/* ---------- band ---------- */
+.band {
+  position: relative;
+  margin-bottom: 40px;
+  padding: 80px 0;
+  border-radius: var(--mealo-radius);
+  scroll-margin-top: 64px;
+}
+.band[data-tone="white"] {
+  padding: 40px 0;
+}
+.band[data-tone="cream"] {
+  background: var(--mealo-pep-bg);
+  color: var(--mealo-pep-brown);
+}
+.band[data-tone="navy"] {
+  background: var(--t-band-navy, linear-gradient(rgb(96, 124, 140), var(--mealo-trt-navy)));
+  color: var(--t-band-navy-ink, #fff);
+}
+.band[data-tone="peach"] {
+  background: linear-gradient(var(--mealo-labs-bg-1) 50%, var(--mealo-labs-bg-2));
+  color: #fff;
+}
+.bandInner {
+  width: min(1100px, 100% - 16px);
+  margin-inline: auto;
+}
+.bandHead {
+  padding-inline: 16px;
+  text-align: center;
+}
+.bandTitle {
+  font-size: 48px;
+  line-height: 1.12;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  white-space: pre-line;
+}
+.bandLede {
+  max-width: 452px;
+  margin: 20px auto 0;
+  font-size: 19px;
+  line-height: 1.4;
+  opacity: 0.66;
+}
+.bandBody {
+  margin-top: 40px;
+}
+
+/* ---------- cards ---------- */
+.grid {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.grid[data-cols="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.grid[data-cols="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.grid[data-cols="4"] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.grid > li {
+  display: flex;
+}
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 220px;
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--mealo-cream-light);
+  color: var(--mealo-ink-89);
+}
+.card[data-variant="white"] {
+  background: linear-gradient(rgba(255, 255, 255, 0.4), #fff);
+  color: var(--mealo-pep-brown);
+}
+.card[data-variant="glass"] {
+  background: var(--t-band-glass, rgba(255, 255, 255, 0.12));
+  color: var(--t-band-navy-ink, #fff);
+}
+.cardArt {
+  display: grid;
+  place-items: center;
+  height: 170px;
+  margin-bottom: 12px;
+}
+.cardNum {
+  font-size: 40px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--mealo-trust-accent);
+}
+.card[data-variant="glass"] .cardNum {
+  color: var(--t-band-glass-num, var(--mealo-trt-gold));
+}
+.cardLabel {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  opacity: 0.6;
+}
+.cardTitle {
+  margin-top: auto;
+  padding-top: 20px;
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.cardText {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.4;
+  opacity: 0.7;
+}
+
+.notice {
+  width: min(690px, 100% - 32px);
+  margin: 0 auto 56px;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--mealo-ink-65);
+}
+.notice strong {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+  color: var(--mealo-ink-89);
+}
+
+@media (max-width: 900px) {
+  .grid[data-cols="4"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid[data-cols="3"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 740px) {
+  .hero {
+    margin-bottom: 24px;
+    padding-top: 40px;
+  }
+  .hero[data-solo] {
+    padding-bottom: 48px;
+  }
+  .heroTitle {
+    font-size: 32px;
+    line-height: 38px;
+  }
+  .heroLede,
+  .bandLede {
+    font-size: 16px;
+  }
+  .hero :global(.mealo-pill),
+  .band :global(.mealo-pill) {
+    height: 44px;
+    font-size: 14px;
+  }
+  .band {
+    margin-bottom: 24px;
+    padding: 48px 0;
+  }
+  .bandTitle {
+    font-size: 28px;
+    line-height: 34px;
+  }
+  .bandBody {
+    margin-top: 28px;
+  }
+  .grid[data-cols="2"],
+  .grid[data-cols="4"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .card {
+    min-height: 0;
+  }
+  .cardTitle {
+    font-size: 22px;
+  }
+}

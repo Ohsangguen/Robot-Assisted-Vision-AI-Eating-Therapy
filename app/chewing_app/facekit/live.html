@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mealo 얼굴 화면</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #04060B; }
+  #face { position: fixed; inset: 0; }
+  #note { position: fixed; left: 12px; bottom: 10px; font: 600 13px system-ui, "Malgun Gothic", sans-serif; color: rgba(128, 128, 128, .9); display: none; }
+  #end { position: fixed; right: 10px; top: 10px; min-width: 44px; min-height: 44px; padding: 0 14px; border-radius: 22px; border: 0; background: rgba(128, 128, 128, .18); color: rgba(128, 128, 128, .95);
+         font: 700 14px system-ui, "Malgun Gothic", sans-serif; cursor: pointer; }
+  #end:hover, #end:focus-visible { background: rgba(128, 128, 128, .4); color: #fff; }
+</style>
+</head>
+<body>
+<div id="face" aria-label="식사 안내 얼굴"></div>
+<button id="end" title="식사 끝내기">끝내기</button>
+<div id="note">측정 프로그램과 연결이 끊겼어요</div>
+<script src="kit/src/face-engine.js"></script>
+<script src="face-live.js"></script>
+<script>
+  // /s 가 내주는 값: {running, style, base, ev, evSeq, n, tot, chewSeq}
+  //   mealo_server.py 로 열었으면 '끝내기'와 시작 화면이 있고, main.py --kid-style web4 로 직접 열었으면 얼굴만 나온다(running 값이 없다).
+  const want = new URLSearchParams(location.search).get('style');
+  const player = new LivePlayer(document.getElementById('face'), { style: want || 's4' });
+  let evSeq = null, chewSeq = null, fails = 0, idleSince = null, managed = false;
+  async function poll() {
+    try {
+      const s = await (await fetch('/s', { cache: 'no-store' })).json(); fails = 0;
+      if (s.running !== undefined) managed = true;
+      player.setStyle(s.style);
+      if (s.tot > 0) player.setCount(s.n, s.tot);
+      if (chewSeq !== null && s.chewSeq !== chewSeq) player.chew();
+      chewSeq = s.chewSeq;
+      if (evSeq !== null && s.evSeq !== evSeq && s.ev) player.fire(s.ev);
+      evSeq = s.evSeq;
+      player.setBase(s.base);
+      if (managed && s.running === false) { idleSince = idleSince || Date.now(); if (Date.now() - idleSince > 2500) location.href = 'index.html'; } else idleSince = null;      // 식사가 끝났다: 시작 화면으로
+    } catch (e) { fails++; }
+    document.getElementById('note').style.display = fails > 15 ? 'block' : 'none';
+    document.getElementById('end').style.display = managed ? '' : 'none';
+    setTimeout(poll, 70);
+  }
+  poll();
+  document.getElementById('end').onclick = async () => {
+    if (!confirm('식사를 끝낼까요?')) return;
+    try { await fetch('/stop', { method: 'POST' }); } catch (e) { /* */ }
+    location.href = 'index.html';
+  };
+  document.addEventListener('keydown', e => { if (e.key === 'f' && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); });
+</script>
+</body>
+</html>

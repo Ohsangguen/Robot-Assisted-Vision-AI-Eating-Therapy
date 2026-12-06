@@ -1,0 +1,153 @@
+/* 토큰 · 기본값 · 배치 도우미. 전부 .mealo-app 아래에서만 뜻이 있다. */
+
+.mealo.mealo-app {
+  --app-bg: #fff;
+  --app-surface: #fff;
+  --app-soft: #f8f9fb;
+  --app-sunken: #f1f3f6;
+  --app-line: #e5e7eb;
+  --app-line-strong: #d0d5dd;
+  --app-ink: #111827;
+  --app-muted: #4b5563;
+  --app-faint: #6b7280;
+  --app-primary: #004191;
+  --app-primary-deep: #002f6c;
+  --app-primary-ink: #004191;
+  --app-primary-soft: #eaf1fb;
+  --app-dark: #0b1f3f;
+  --app-accent: #d08a0b;
+  --app-accent-ink: #8a5a00;
+  --app-accent-soft: #fdf5e3;
+  --app-good: #15803d;
+  --app-good-ink: #136c35;
+  --app-good-soft: #e8f5ec;
+  --app-warn: #c9364a;
+  --app-warn-ink: #a3243a;
+  --app-warn-soft: #fdecef;
+  --app-info: #004191;
+  --app-info-ink: #002f6c;
+  --app-info-soft: #eaf1fb;
+  --app-radius: 8px;
+  --app-radius-sm: 6px;
+  --app-shadow: none;
+  --app-page-w: 1280px;
+  --app-gutter: 32px;
+
+  /* 그래프: 계열 색은 ui/palette.ts 의 SERIES_COLOR, 눈금·글자는 아래 값 */
+  --chart-grid: #eceff3;
+  --chart-text: #6b7280;
+  --chart-track: #e9ecf1;
+  --chart-band: #dfeaf9;
+  --bite-ok: #15803d;
+  --bite-early: #d08a0b;
+  --bite-cram: #c9364a;
+  --bite-sip: #c3c8d1;
+
+  background: var(--app-bg);
+  color: var(--app-ink);
+  min-height: 100dvh;
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: -0.003em;
+}
+
+.mealo-app *,
+.mealo-app *::before,
+.mealo-app *::after {
+  box-sizing: border-box;
+}
+.mealo-app :focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.mealo-app svg text {
+  font-family: inherit;
+}
+.mealo-app :where(h1, h2, h3, h4) {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.mealo-app :where(p) {
+  margin: 0;
+}
+
+/* ---------- 배치 도우미 ---------- */
+.app-grid {
+  display: grid;
+  gap: 16px;
+}
+.app-g2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.app-g3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.app-g4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.app-g-main {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: start;
+}
+.app-stack {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+.app-stack--tight {
+  gap: 10px;
+}
+.app-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.app-grow {
+  flex: 1;
+}
+.app-mt {
+  margin-top: 16px;
+}
+.app-muted {
+  color: var(--app-faint);
+}
+.app-small {
+  font-size: 12.5px;
+}
+.app-num {
+  font-variant-numeric: tabular-nums;
+}
+.app-strong {
+  font-weight: 600;
+}
+.app-up {
+  color: var(--app-good-ink);
+  font-weight: 600;
+}
+.app-down {
+  color: var(--app-warn-ink);
+  font-weight: 600;
+}
+
+@media (max-width: 1024px) {
+  .mealo.mealo-app {
+    --app-gutter: 16px;
+  }
+  .app-g3,
+  .app-g4,
+  .app-g-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app-g4.app-keep2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 740px) {
+  .app-g2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

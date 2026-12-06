@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>햇살반 · 오늘 점심 — Mealo</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+:root {
+  --bg: #ffffff;
+  --bg-muted: #f6f8fa;
+  --bg-sunken: #eff2f5;
+  --bg-active: #e6eaef;
+  --bg-emphasis: #25292e;
+  --border: #d1d9e0;
+  --border-emphasis: #818b98;
+  --fg: #1f2328;
+  --fg-muted: #59636e;
+  --accent: #0969da;
+  --accent-deep: #0757ba;
+  --accent-muted: #ddf4ff;
+  --accent-border: #54aeff66;
+  --success: #1f883d;
+  --success-hover: #1c8139;
+  --success-active: #197935;
+  --success-fg: #1a7f37;
+  --success-muted: #dafbe1;
+  --success-border: #4ac26b66;
+  --attention-fg: #9a6700;
+  --attention-muted: #fff8c5;
+  --attention-border: #d4a72c66;
+  --danger: #cf222e;
+  --danger-fg: #d1242f;
+  --danger-muted: #ffebe9;
+  --danger-border: #ff818266;
+  --tab-line: #fd8c73;
+  --radius: 6px;
+  --shadow-btn: 0 1px 1px 0 #1f23280d;
+  --shadow-inset: inset 0 1px 0 0 #1f23280a;
+  --shadow-floating: 0 0 0 1px #d1d9e000, 0 8px 16px -4px #25292e14, 0 4px 32px -4px #25292e14, 0 24px 48px -12px #25292e14, 0 48px 96px -24px #25292e14;
+  --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 14px/1.5 var(--font);
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--fg); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: var(--accent); text-decoration: none; text-underline-offset: 3px; }
+a:hover { text-decoration: underline; }
+a:active { color: var(--accent-deep); }
+button, input { font: inherit; color: inherit; letter-spacing: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius); }
+svg.i { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.num { font-variant-numeric: tabular-nums; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 32px; padding: 0 12px;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg-muted); color: var(--bg-emphasis);
+  font-size: 14px; font-weight: 500; line-height: 20px; white-space: nowrap;
+  box-shadow: var(--shadow-btn);
+  cursor: pointer; user-select: none;
+  transition: background-color 80ms cubic-bezier(0.33, 1, 0.68, 1);
+}
+.btn:hover { background: var(--bg-sunken); text-decoration: none; }
+.btn:active { background: var(--bg-active); color: var(--bg-emphasis); }
+.btn svg.i { color: var(--fg-muted); }
+.btn--primary { background: var(--success); border-color: var(--success); color: #fff; }
+.btn--primary:hover { background: var(--success-hover); border-color: var(--success-hover); }
+.btn--primary:active { background: var(--success-active); border-color: var(--success-active); color: #fff; }
+.btn--primary svg.i { color: #fff; }
+.btn--icon { width: 32px; padding: 0; }
+.btn--invisible { background: transparent; border-color: transparent; box-shadow: none; color: var(--fg-muted); }
+.btn--invisible:hover { background: var(--bg-sunken); }
+.btn--invisible:active { background: var(--bg-active); }
+.btn--sm { height: 28px; padding: 0 8px; font-size: 12px; gap: 4px; }
+
+/* ---------- global header ---------- */
+.gh {
+  display: flex; align-items: center; gap: 12px;
+  height: 56px; padding: 0 32px;
+  background: var(--bg-muted); border-bottom: 1px solid var(--border);
+}
+.gh__brand { font-size: 14px; font-weight: 600; color: var(--fg); }
+.gh__ctx { display: none; }
+.gh__spacer { flex: 1; }
+.search {
+  position: relative; display: flex; align-items: center;
+}
+.search svg.i { position: absolute; left: 8px; color: var(--fg-muted); pointer-events: none; }
+.input {
+  height: 32px; width: 100%; padding: 5px 12px;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg); color: var(--fg); font-size: 14px; line-height: 20px;
+  box-shadow: var(--shadow-inset);
+  transition: border-color 80ms ease;
+}
+.input::placeholder { color: var(--fg-muted); opacity: 1; }
+.input:hover { border-color: var(--border-emphasis); }
+.input:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.search .input { padding-left: 32px; }
+.gh .search { width: 320px; }
+.avatar {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--bg); color: var(--fg-muted);
+  cursor: pointer; transition: background-color 80ms ease;
+}
+.avatar:hover { background: var(--bg-sunken); }
+.avatar:active { background: var(--bg-active); }
+.avatar:focus-visible { border-radius: 50%; }
+
+/* ---------- page header + underline nav ---------- */
+.ph { padding: 16px 32px 0; border-bottom: 1px solid var(--border); }
+.ph__in { max-width: 1280px; margin: 0 auto; }
+.ph__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.path { font-size: 20px; line-height: 1.5; font-weight: 400; }
+.path b { font-weight: 600; }
+.path .sep { color: var(--fg-muted); margin: 0 4px; }
+.ph__meta { color: var(--fg-muted); font-size: 14px; margin-top: 2px; }
+.ph__acts { display: flex; gap: 8px; flex: none; }
+
+.unav { display: flex; gap: 8px; margin: 12px -8px 0; overflow-x: auto; scrollbar-width: none; }
+.unav::-webkit-scrollbar { display: none; }
+.unav a {
+  position: relative; display: inline-flex; align-items: center; flex: none;
+  height: 48px; padding: 0 0 0 0; color: var(--fg); white-space: nowrap;
+}
+.unav a:hover { text-decoration: none; }
+.unav a > span {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 32px; padding: 0 8px; border-radius: var(--radius);
+  transition: background-color 80ms ease;
+}
+.unav a:hover > span { background: var(--bg-sunken); }
+.unav a:active > span { background: var(--bg-active); }
+.unav a svg.i { color: var(--fg-muted); }
+.unav a[aria-current] { font-weight: 600; }
+.unav a[aria-current]::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+  background: var(--tab-line); border-radius: 6px;
+}
+.unav a:focus-visible { outline-offset: -2px; }
+.counter {
+  display: inline-block; min-width: 20px; padding: 0 6px;
+  border-radius: 999px; background: var(--bg-active); color: var(--fg);
+  font-size: 12px; font-weight: 500; line-height: 18px; text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- layout ---------- */
+.page { padding: 24px 32px 0; }
+.layout {
+  max-width: 1280px; margin: 0 auto;
+  display: grid; grid-template-columns: minmax(0, 1fr) 296px; gap: 24px 32px;
+  grid-template-areas: "list side" "detail side";
+  align-items: start;
+}
+.a-list { grid-area: list; }
+.a-detail { grid-area: detail; }
+.a-side { grid-area: side; }
+
+/* ---------- box ---------- */
+.box { border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); }
+.box__head {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 8px 8px 16px; min-height: 49px;
+  background: var(--bg-muted); border-bottom: 1px solid var(--border);
+  border-radius: 5px 5px 0 0;
+}
+.box__head .search { width: 240px; }
+.box__head .grow { flex: 1; }
+.box__title { font-size: 14px; font-weight: 600; }
+
+.seg { display: inline-flex; height: 32px; padding: 0; border-radius: var(--radius); background: var(--bg-sunken); }
+.seg button {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 32px; padding: 0 12px; border: 0; border-radius: var(--radius);
+  background: transparent; color: var(--fg); font-size: 14px; white-space: nowrap; cursor: pointer;
+  transition: background-color 80ms ease;
+}
+.seg button:hover { background: var(--bg-active); }
+.seg button:active { background: var(--border); }
+.seg button[aria-pressed="true"] { background: var(--bg); font-weight: 600; box-shadow: inset 0 0 0 1px var(--border-emphasis); }
+.seg button .c { color: var(--fg-muted); font-weight: 400; font-size: 12px; font-variant-numeric: tabular-nums; }
+.seg button:focus-visible { outline-offset: -2px; }
+
+/* rows */
+.cols, .row {
+  display: grid; column-gap: 16px;
+  grid-template-columns: minmax(0, 1fr) 88px 88px 80px 80px 32px;
+  padding: 0 8px 0 16px;
+}
+.cols {
+  padding-top: 6px; padding-bottom: 6px; border-bottom: 1px solid var(--border);
+  color: var(--fg-muted); font-size: 12px; line-height: 18px;
+}
+.cols span:not(:first-child) { text-align: right; }
+.row {
+  grid-template-rows: auto auto; align-items: center;
+  padding-top: 10px; padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  transition: background-color 80ms ease;
+}
+.row:last-child { border-bottom: 0; border-radius: 0 0 5px 5px; }
+@media (hover: hover) { .row:hover { background: var(--bg-muted); } }
+.row[aria-current="true"] { background: var(--accent-muted); }
+.row__title { grid-column: 1; grid-row: 1; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.row__name { font-size: 16px; font-weight: 600; line-height: 24px; }
+.row__sub, .row__rest { display: contents; }
+.row__meta { grid-column: 1; grid-row: 2; color: var(--fg-muted); font-size: 12px; line-height: 18px; }
+.row__meta .ph-only { display: none; }
+.n { grid-row: 1 / span 2; text-align: right; font-variant-numeric: tabular-nums; line-height: 20px; }
+.n .k { display: none; }
+.n small { display: block; color: var(--fg-muted); font-size: 12px; line-height: 16px; }
+.n--main { grid-column: 2; font-weight: 600; }
+.n--b { grid-column: 3; }
+.n--c { grid-column: 4; }
+.n--d { grid-column: 5; }
+.n.is-empty { color: var(--fg-muted); font-weight: 400; }
+.row__go {
+  grid-column: 6; grid-row: 1 / span 2; justify-self: end;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: var(--radius); color: var(--fg-muted);
+  transition: background-color 80ms ease;
+}
+.row__go:hover { background: var(--bg-active); }
+.row__go:active { background: var(--border); color: var(--fg); }
+
+.label {
+  display: inline-flex; align-items: center; flex: none;
+  height: 20px; padding: 0 7px; border: 1px solid var(--border); border-radius: 999px;
+  color: var(--fg-muted); font-size: 12px; font-weight: 500; line-height: 18px; white-space: nowrap;
+}
+.label--done { border-color: var(--success-border); color: var(--success-fg); }
+.label--now { border-color: var(--accent-border); color: var(--accent); }
+
+/* ---------- sidebar ---------- */
+.side section { padding: 16px 0; border-bottom: 1px solid var(--border); }
+.side section:first-child { padding-top: 0; }
+.side section:last-child { border-bottom: 0; }
+.side__h { display: flex; align-items: center; justify-content: space-between; min-height: 32px; margin-bottom: 8px; }
+.side h2 { font-size: 16px; font-weight: 600; line-height: 24px; display: flex; align-items: center; gap: 8px; }
+.side p.note { color: var(--fg-muted); font-size: 12px; margin-top: 8px; }
+.dishes { display: flex; flex-wrap: wrap; gap: 6px; }
+.topic {
+  display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px;
+  background: var(--accent-muted); color: var(--accent); font-size: 12px; font-weight: 500;
+  transition: background-color 80ms ease, color 80ms ease;
+}
+.topic:hover { background: var(--accent); color: #fff; text-decoration: none; }
+.topic:active { background: var(--accent-deep); color: #fff; }
+.watch li { padding: 8px 0; border-top: 1px solid var(--bg-sunken); }
+.watch li:first-child { border-top: 0; padding-top: 0; }
+.watch li:last-child { padding-bottom: 0; }
+.watch a { font-weight: 600; }
+.watch p { color: var(--fg); }
+.watch .said {
+  display: flex; gap: 8px; margin-top: 6px; padding: 8px 12px;
+  border: 1px solid var(--attention-border); border-radius: var(--radius); background: var(--attention-muted);
+}
+.watch .said svg.i { margin-top: 2px; color: var(--attention-fg); }
+.bar { display: flex; gap: 2px; height: 8px; border-radius: 999px; overflow: hidden; }
+.bar i { display: block; height: 100%; }
+.bar .s1, .dot.s1 { background: var(--success); }
+.bar .s2, .dot.s2 { background: var(--accent); }
+.bar .s3, .dot.s3 { background: var(--border); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; font-size: 12px; }
+.legend li { display: inline-flex; align-items: center; gap: 6px; }
+.legend b { font-weight: 600; }
+.legend span.m { color: var(--fg-muted); }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+
+/* ---------- detail ---------- */
+.detail__id { color: var(--fg-muted); font-size: 12px; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--border); }
+.stats div { padding: 12px 16px; border-left: 1px solid var(--border); }
+.stats div:first-child { border-left: 0; }
+.stats dt { color: var(--fg-muted); font-size: 12px; line-height: 18px; }
+.stats dd { font-size: 20px; font-weight: 600; line-height: 30px; font-variant-numeric: tabular-nums; }
+.stats dd span { font-size: 14px; font-weight: 400; margin-left: 2px; }
+.flash {
+  display: flex; gap: 8px; margin: 16px 16px 0; padding: 10px 16px;
+  border: 1px solid var(--attention-border); border-radius: var(--radius); background: var(--attention-muted);
+}
+.flash svg.i { margin-top: 3px; color: var(--attention-fg); }
+.flash b { font-weight: 600; }
+.tbl-wrap { padding: 16px; }
+.tbl-cap { font-size: 14px; font-weight: 600; margin-bottom: 8px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.tbl-cap span { font-weight: 400; font-size: 12px; color: var(--fg-muted); }
+table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--border); border-radius: var(--radius); font-variant-numeric: tabular-nums; }
+th, td { padding: 8px 16px; text-align: right; border-top: 1px solid var(--border); font-weight: 400; }
+thead th { border-top: 0; background: var(--bg-muted); font-size: 12px; font-weight: 600; color: var(--fg); }
+thead th:first-child { border-top-left-radius: 5px; }
+thead th:last-child { border-top-right-radius: 5px; }
+th:first-child, td:first-child { text-align: left; }
+tbody th { font-weight: 600; }
+td.short { color: var(--attention-fg); font-weight: 600; }
+td.none { color: var(--fg-muted); }
+.unit { color: var(--fg-muted); }
+
+.foot {
+  max-width: 1280px; margin: 40px auto 0; padding: 16px 0 32px;
+  border-top: 1px solid var(--border); color: var(--fg-muted); font-size: 12px;
+  display: flex; gap: 16px; flex-wrap: wrap;
+}
+
+/* ---------- narrower desktop ---------- */
+@media (max-width: 1011px) {
+  .layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "list" "side" "detail"; }
+  .side section:first-child { padding-top: 0; }
+}
+
+/* ---------- phone ---------- */
+@media (max-width: 767px) {
+  .gh { height: 56px; padding: 0 8px 0 8px; gap: 4px; position: sticky; top: 0; z-index: 2; }
+  .gh .search, .gh__brand { display: none; }
+  .gh__ctx { display: block; font-size: 16px; font-weight: 600; margin-left: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gh__ctx .sep { color: var(--fg-muted); font-weight: 400; margin: 0 2px; }
+  .btn--icon, .avatar { width: 40px; height: 40px; }
+  .avatar { margin-left: 4px; width: 32px; height: 32px; margin-right: 8px; }
+
+  .ph { padding: 12px 16px 0; }
+  .path { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ph__meta { margin-top: 0; font-size: 14px; }
+  .ph__acts { display: none; }
+  .unav { margin: 4px -8px 0; gap: 4px; padding-right: 8px; }
+
+  .page { padding: 16px 16px 0; }
+  .layout { gap: 24px; }
+
+  .box__head { flex-wrap: wrap; padding: 12px; gap: 8px; }
+  .box__head .search { width: 100%; order: 1; }
+  .box__head .search .input { height: 40px; font-size: 16px; }
+  .box__head .seg { order: 2; width: 100%; height: 36px; }
+  .box__head .seg button { flex: 1; justify-content: center; padding: 0 4px; height: 36px; font-size: 13px; gap: 4px; }
+  .box__head .grow { display: none; }
+  .box__head .btn--primary { order: 3; width: 100%; height: 40px; }
+  .box__head--plain { flex-wrap: wrap; padding: 12px; }
+  .box__head--plain .grow { display: block; }
+
+  .cols { display: none; }
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto 28px; grid-template-rows: auto auto;
+    column-gap: 8px; row-gap: 2px; padding: 12px 4px 12px 12px; align-items: center;
+  }
+  .row__title { grid-column: 1; grid-row: 1; }
+  .n { grid-row: auto; text-align: left; }
+  .n .k { display: inline; color: var(--fg-muted); font-weight: 400; font-size: 12px; margin-right: 4px; }
+  .n small { display: none; }
+  .n--main { grid-column: 2; grid-row: 1; text-align: right; font-size: 14px; }
+  .row__sub {
+    grid-column: 1 / span 2; grid-row: 2;
+    display: flex; flex-wrap: wrap; gap: 0 10px; font-size: 12px; line-height: 18px;
+  }
+  .row__rest { display: contents; }
+  .row__meta .pc-only { display: none; }
+  .row__meta .ph-only { display: inline; }
+  .row__sub .n { font-size: 12px; line-height: 18px; }
+  .row__sub .n.is-empty { display: none; }
+  .row__go { grid-column: 3; grid-row: 1 / span 2; width: 28px; height: 44px; }
+
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stats div:nth-child(3) { border-left: 0; }
+  .stats div:nth-child(n+3) { border-top: 1px solid var(--border); }
+  .stats div { padding: 10px 12px; }
+  .flash { margin: 12px 12px 0; padding: 10px 12px; }
+  .tbl-wrap { padding: 12px; }
+  .tbl-cap { flex-direction: column; gap: 0; }
+  th, td { padding: 8px 8px; }
+  th:first-child, td:first-child { padding-left: 12px; }
+  th:last-child, td:last-child { padding-right: 12px; }
+  .detail-acts { width: 100%; display: flex; gap: 8px; }
+  .detail-acts .btn { flex: 1; height: 40px; }
+  .foot { margin-top: 24px; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+}
+@media (min-width: 768px) {
+  .detail-acts { display: flex; gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2 4h12M2 8h12M2 12h12"/></symbol>
+    <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.25"/><path d="m10.25 10.25 3.25 3.25"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 16 16"><path d="M4 7a4 4 0 0 1 8 0c0 2.6 1.25 3.75 1.25 3.75H2.75S4 9.6 4 7ZM6.5 13.25a1.6 1.6 0 0 0 3 0"/></symbol>
+    <symbol id="i-person" viewBox="0 0 16 16"><circle cx="8" cy="5.5" r="2.75"/><path d="M2.75 13.5a5.25 5.25 0 0 1 10.5 0"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 16 16"><path d="m6 3.5 4.5 4.5L6 12.5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 16 16"><path d="M5 3.25v9.5L12.5 8 5 3.25Z"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 16 16"><path d="m10.5 2.75 2.75 2.75-7.5 7.5-3.25.5.5-3.25 7.5-7.5ZM9 4.25 11.75 7"/></symbol>
+    <symbol id="i-graph" viewBox="0 0 16 16"><path d="M2.5 2.5v11h11M5.5 10.5v-3M8.5 10.5v-6M11.5 10.5V8"/></symbol>
+    <symbol id="i-today" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.75"/><path d="M8 4.75V8l2.25 1.5"/></symbol>
+    <symbol id="i-log" viewBox="0 0 16 16"><path d="M3.5 2.5h9v11h-9zM6 5.75h4M6 8h4M6 10.25h2.5"/></symbol>
+    <symbol id="i-menu-board" viewBox="0 0 16 16"><path d="M2.5 3.5h11v9.5h-11zM2.5 6.5h11M5.5 2v3M10.5 2v3"/></symbol>
+    <symbol id="i-comment" viewBox="0 0 16 16"><path d="M2.5 3.5h11v7.5H8L5 13.5V11H2.5V3.5Z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 16 16"><path d="M1.5 8S4 3.75 8 3.75 14.5 8 14.5 8 12 12.25 8 12.25 1.5 8 1.5 8Z"/><circle cx="8" cy="8" r="1.75"/></symbol>
+  </defs>
+</svg>
+
+<header class="gh">
+  <button class="btn btn--icon" type="button" aria-label="메뉴 열기"><svg class="i"><use href="#i-menu"/></svg></button>
+  <a class="gh__brand" href="#">Mealo</a>
+  <p class="gh__ctx" aria-hidden="true">햇살반 <span class="sep">/</span> 오늘 점심</p>
+  <span class="gh__spacer"></span>
+  <label class="search">
+    <span class="sr">이용자나 기록 찾기</span>
+    <svg class="i"><use href="#i-search"/></svg>
+    <input class="input" type="search" placeholder="이용자나 기록 찾기">
+  </label>
+  <button class="btn btn--icon btn--invisible" type="button" aria-label="알림"><svg class="i"><use href="#i-bell"/></svg></button>
+  <button class="avatar" type="button" aria-label="담당 관리사 계정"><svg class="i"><use href="#i-person"/></svg></button>
+</header>
+
+<div class="ph">
+  <div class="ph__in">
+    <div class="ph__top">
+      <div>
+        <h1 class="path"><a href="#">햇살반</a><span class="sep">/</span><b>오늘 점심</b></h1>
+        <p class="ph__meta">2026년 11월 30일 (월) 점심 · 담당 관리사 1명</p>
+      </div>
+      <div class="ph__acts">
+        <a class="btn" href="#"><svg class="i"><use href="#i-pencil"/></svg>식단표 고치기</a>
+        <a class="btn" href="#"><svg class="i"><use href="#i-graph"/></svg>리포트 보기</a>
+      </div>
+    </div>
+    <nav class="unav" aria-label="햇살반">
+      <a href="#" aria-current="page"><span><svg class="i"><use href="#i-today"/></svg>오늘 <span class="counter">6</span></span></a>
+      <a href="#"><span><svg class="i"><use href="#i-log"/></svg>기록</span></a>
+      <a href="#"><span><svg class="i"><use href="#i-graph"/></svg>리포트</span></a>
+      <a href="#"><span><svg class="i"><use href="#i-menu-board"/></svg>식단표</span></a>
+    </nav>
+  </div>
+</div>
+
+<main class="page">
+  <div class="layout">
+
+    <section class="box a-list" aria-label="오늘 점심 이용자">
+      <div class="box__head">
+        <label class="search">
+          <span class="sr">이름으로 거르기</span>
+          <svg class="i"><use href="#i-search"/></svg>
+          <input class="input" type="search" placeholder="이름으로 거르기">
+        </label>
+        <div class="seg" role="group" aria-label="상태로 거르기">
+          <button type="button" aria-pressed="true">전체 <span class="c">6</span></button>
+          <button type="button" aria-pressed="false">마침 <span class="c">4</span></button>
+          <button type="button" aria-pressed="false">식사 중 <span class="c">1</span></button>
+          <button type="button" aria-pressed="false">식사 전 <span class="c">1</span></button>
+        </div>
+        <span class="grow"></span>
+        <button class="btn btn--primary" type="button"><svg class="i"><use href="#i-play"/></svg>식사 측정 시작</button>
+      </div>
+
+      <div class="cols" aria-hidden="true">
+        <span>이용자</span><span>씹은 정도</span><span>한 입당 저작</span><span>먹은 양</span><span>식사 시간</span><span></span>
+      </div>
+
+      <ul>
+        <li class="row" aria-current="true">
+          <div class="row__title"><a class="row__name" href="#detail">김하준</a><span class="label label--done">마침</span></div>
+          <div class="row__sub">
+            <span class="row__meta"><span class="pc-only">M-0001 · 17세 남 · 일반식</span><span class="ph-only">17세 남 · 일반식</span></span>
+            <span class="row__rest">
+              <span class="n n--b"><span class="k">한 입당</span>13.1회</span>
+              <span class="n n--c"><span class="k">먹은 양</span>78%</span>
+              <span class="n n--d">14분</span>
+            </span>
+          </div>
+          <span class="n n--main"><span class="k">씹은 정도</span>62%</span>
+          <a class="row__go" href="#detail" aria-label="김하준 기록 열기"><svg class="i"><use href="#i-chev"/></svg></a>
+        </li>
+        <li class="row">
+          <div class="row__title"><a class="row__name" href="#">이서윤</a><span class="label label--done">마침</span></div>
+          <div class="row__sub">
+            <span class="row__meta"><span class="pc-only">M-0002 · 22세 여 · 일반식</span><span class="ph-only">22세 여 · 일반식</span></span>
+            <span class="row__rest">
+              <span class="n n--b"><span class="k">한 입당</span>21.4회</span>
+              <span class="n n--c"><span class="k">먹은 양</span>95%</span>
+              <span class="n n--d">24분</span>
+            </span>
+          </div>
+          <span class="n n--main"><span class="k">씹은 정도</span>91%</span>
+          <a class="row__go" href="#" aria-label="이서윤 기록 열기"><svg class="i"><use href="#i-chev"/></svg></a>
+        </li>
+        <li class="row">
+          <div class="row__title"><a class="row__name" href="#">박도현</a><span class="label label--done">마침</span></div>
+          <div class="row__sub">
+            <span class="row__meta"><span class="pc-only">M-0003 · 28세 남 · 잘게 썬 식</span><span class="ph-only">28세 남 · 잘게 썬 식</span></span>
+            <span class="row__rest">
+              <span class="n n--b"><span class="k">한 입당</span>9.8회</span>
+              <span class="n n--c"><span class="k">먹은 양</span>88%</span>
+              <span class="n n--d">9분</span>
+            </span>
+          </div>
+          <span class="n n--main"><span class="k">씹은 정도</span>55%</span>
+          <a class="row__go" href="#" aria-label="박도현 기록 열기"><svg class="i"><use href="#i-chev"/></svg></a>
+        </li>
+        <li class="row">
+          <div class="row__title"><a class="row__name" href="#">최지우</a><span class="label label--now">식사 중</span></div>
+          <div class="row__sub">
+            <span class="row__meta"><span class="pc-only">M-0004 · 15세 여 · 일반식</span><span class="ph-only">15세 여 · 일반식</span></span>
+            <span class="row__rest">
+              <span class="n n--b"><span class="k">한 입당</span>18.0회</span>
+              <span class="n n--c"><span class="k">먹은 양</span>40%<small>지금까지</small></span>
+              <span class="n n--d">11분째</span>
+            </span>
+          </div>
+          <span class="n n--main"><span class="k">지금까지 씹은 정도</span>80%<small>지금까지</small></span>
+          <a class="row__go" href="#" aria-label="최지우 기록 열기"><svg class="i"><use href="#i-chev"/></svg></a>
+        </li>
+        <li class="row">
+          <div class="row__title"><a class="row__name" href="#">정민호</a><span class="label label--done">마침</span></div>
+          <div class="row__sub">
+            <span class="row__meta"><span class="pc-only">M-0005 · 35세 남 · 일반식</span><span class="ph-only">35세 남 · 일반식</span></span>
+            <span class="row__rest">
+              <span class="n n--b"><span class="k">한 입당</span>16.2회</span>
+              <span class="n n--c"><span class="k">먹은 양</span>70%</span>
+              <span class="n n--d">19분</span>
+            </span>
+          </div>
+          <span class="n n--main"><span class="k">씹은 정도</span>74%</span>
+          <a class="row__go" href="#" aria-label="정민호 기록 열기"><svg class="i"><use href="#i-chev"/></svg></a>
+        </li>
+        <li class="row">
+          <div class="row__title"><a class="row__name" href="#">한예린</a><span class="label">식사 전</span></div>
+          <div class="row__sub">
+            <span class="row__meta"><span class="pc-only">M-0006 · 20세 여 · 잘게 썬 식</span><span class="ph-only">20세 여 · 잘게 썬 식 · 아직 측정 전</span></span>
+            <span class="row__rest">
+              <span class="n n--b is-empty">–</span>
+              <span class="n n--c is-empty">–</span>
+              <span class="n n--d is-empty">–</span>
+            </span>
+          </div>
+          <span class="n n--main is-empty">–</span>
+          <a class="row__go" href="#" aria-label="한예린 기록 열기"><svg class="i"><use href="#i-chev"/></svg></a>
+        </li>
+      </ul>
+    </section>
+
+    <aside class="side a-side">
+      <section>
+        <div class="side__h">
+          <h2>오늘 식단</h2>
+          <a class="btn btn--icon btn--invisible" href="#" aria-label="식단표 고치기"><svg class="i"><use href="#i-pencil"/></svg></a>
+        </div>
+        <ul class="dishes">
+          <li><a class="topic" href="#">잡곡밥</a></li>
+          <li><a class="topic" href="#">미역국</a></li>
+          <li><a class="topic" href="#">제육볶음</a></li>
+          <li><a class="topic" href="#">시금치나물</a></li>
+          <li><a class="topic" href="#">배추김치</a></li>
+          <li><a class="topic" href="#">사과</a></li>
+        </ul>
+      </section>
+
+      <section>
+        <div class="side__h">
+          <h2>살펴볼 것 <span class="counter">5</span></h2>
+        </div>
+        <ul class="watch">
+          <li><a href="#detail">김하준</a><p>제육볶음을 덜 씹고 삼킨 입 6번</p></li>
+          <li><a href="#">박도현</a><p>한 입 간격 6초, 씹는 중에 또 넣음 5번</p></li>
+          <li><a href="#">최지우</a><p>채소 반찬을 남기는 중</p></li>
+          <li><a href="#">정민호</a><p class="num">지난 5끼보다 씹은 정도 −8</p></li>
+          <li><a href="#">한예린</a><p>보호자가 전하는 말 있음</p>
+            <p class="said"><svg class="i"><use href="#i-comment"/></svg><span>"어제 저녁을 거의 못 먹었어요"</span></p></li>
+        </ul>
+        <p class="note">이서윤은 살펴볼 점이 없습니다.</p>
+      </section>
+
+      <section>
+        <div class="side__h">
+          <h2>진행</h2>
+          <span class="num" style="color:var(--fg-muted);font-size:12px">6명 중 4명 식사 마침</span>
+        </div>
+        <div class="bar" role="img" aria-label="6명 중 4명 식사 마침, 1명 식사 중, 1명 식사 전">
+          <i class="s1" style="flex:4"></i><i class="s2" style="flex:1"></i><i class="s3" style="flex:1"></i>
+        </div>
+        <ul class="legend num">
+          <li><span class="dot s1"></span><b>마침</b><span class="m">4명</span></li>
+          <li><span class="dot s2"></span><b>식사 중</b><span class="m">1명</span></li>
+          <li><span class="dot s3"></span><b>식사 전</b><span class="m">1명</span></li>
+        </ul>
+      </section>
+    </aside>
+
+    <section class="box a-detail" id="detail" aria-labelledby="detail-h">
+      <div class="box__head box__head--plain">
+        <h2 class="box__title" id="detail-h">김하준 · 오늘 점심 기록</h2>
+        <span class="label label--done">마침</span>
+        <span class="detail__id">M-0001 · 17세 남 · 일반식</span>
+        <span class="grow"></span>
+        <div class="detail-acts">
+          <a class="btn" href="#"><svg class="i"><use href="#i-log"/></svg>기록 열기</a>
+        </div>
+      </div>
+
+      <dl class="stats">
+        <div><dt>씹은 정도</dt><dd>62<span>%</span></dd></div>
+        <div><dt>한 입당 저작</dt><dd>13.1<span>회</span></dd></div>
+        <div><dt>먹은 양</dt><dd>78<span>%</span></dd></div>
+        <div><dt>식사 시간</dt><dd>14<span>분</span></dd></div>
+      </dl>
+
+      <p class="flash"><svg class="i"><use href="#i-eye"/></svg><span><b>살펴볼 점</b> · 제육볶음을 덜 씹고 삼킨 입 6번</span></p>
+
+      <div class="tbl-wrap">
+        <p class="tbl-cap">음식별 씹은 횟수 <span>씹은 정도는 음식별 기준 횟수에 견준 실제 씹은 횟수입니다.</span></p>
+        <table>
+          <thead>
+            <tr><th scope="col">음식</th><th scope="col">입 수</th><th scope="col">평균</th><th scope="col">기준</th><th scope="col">차이</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">잡곡밥</th><td>14<span class="unit">입</span></td><td>16<span class="unit">회</span></td><td>18<span class="unit">회</span></td><td>−2</td></tr>
+            <tr><th scope="row">제육볶음</th><td>9<span class="unit">입</span></td><td>13<span class="unit">회</span></td><td>24<span class="unit">회</span></td><td class="short">−11</td></tr>
+            <tr><th scope="row">시금치나물</th><td>7<span class="unit">입</span></td><td>22<span class="unit">회</span></td><td>24<span class="unit">회</span></td><td>−2</td></tr>
+            <tr><th scope="row">배추김치</th><td>6<span class="unit">입</span></td><td>25<span class="unit">회</span></td><td>26<span class="unit">회</span></td><td>−1</td></tr>
+            <tr><th scope="row">미역국</th><td>5<span class="unit">모금</span></td><td class="none">–</td><td class="none">–</td><td class="none">–</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="foot">
+    <span>Mealo 관리사 웹</span>
+    <span>예시 데이터입니다. 진단·치료 판단에 쓰는 도구가 아닙니다.</span>
+  </footer>
+</main>
+
+</body>
+</html>

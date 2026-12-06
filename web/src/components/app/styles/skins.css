@@ -1,0 +1,986 @@
+/* 스킨: 화면의 구조와 배치는 그대로 두고, 컴포넌트의 생김새만 실제 디자인 시스템의 값으로 바꿔 입힌다.
+   <html data-skin="toss | seed | krds | primer"> 일 때만 적용된다(없으면 기본 Mealo 모습). 켜고 끄는 것은 SkinSwitch.tsx.
+   값의 출처(2026-11-30 확인):
+     toss    TDS Mobile 문서의 색 팔레트 · 글자 크기표 · ListRow 여백  tossmini-docs.toss.im/tds-mobile
+     seed    당근 SEED Design 의 color-role 토큰 · 글자 크기표 · Action Button  seed-design.io
+     krds    정부 KRDS 의 토큰(JSON) · 타이포그래피 · 형태(모서리 2/4/6/10/12)  krds.go.kr, github.com/KRDS-uiux/krds-uiux
+     primer  GitHub Primer primitives(light) 의 색 · 글자 · 그림자  primer.style/product/primitives
+   문서에서 확인하지 못해 관례대로 정한 값은 줄 끝에 "(정함)" 이라고 적었다. 로고 · 고유 글꼴 · 그림은 가져오지 않는다. */
+
+/* ============================== 토스 (TDS Mobile) ============================== */
+html[data-skin="toss"] .mealo.mealo-app {
+  --app-bg: #f2f4f6; /* grey100: 회색 바탕 위에 흰 면 */
+  --app-surface: #ffffff;
+  --app-soft: #f9fafb; /* grey50 */
+  --app-sunken: #f2f4f6;
+  --app-line: #f2f4f6;
+  --app-line-strong: #e5e8eb; /* grey200 */
+  --app-ink: #191f28; /* grey900 */
+  --app-muted: #4e5968; /* grey700 */
+  --app-faint: #6b7684; /* grey600 */
+  --app-primary: #3182f6; /* blue500 */
+  --app-primary-deep: #1b64da; /* blue700 */
+  --app-primary-ink: #1b64da;
+  --app-primary-soft: #e8f3ff; /* blue50 */
+  --app-dark: #191f28;
+  --app-accent: #fe9800; /* orange500 */
+  --app-accent-ink: #dd7d02; /* yellow900 */
+  --app-accent-soft: #fff3e0;
+  --app-good: #03b26c; /* green500 */
+  --app-good-ink: #027648;
+  --app-good-soft: #f0faf6;
+  --app-warn: #f04452; /* red500 */
+  --app-warn-ink: #d22030;
+  --app-warn-soft: #ffeeee;
+  --app-info: #3182f6;
+  --app-info-ink: #1b64da;
+  --app-info-soft: #e8f3ff;
+  --app-radius: 20px; /* (정함) */
+  --app-radius-sm: 12px; /* (정함) */
+  --chart-grid: #f2f4f6;
+  --chart-text: #6b7684;
+  --chart-track: #e5e8eb;
+  font-size: 15px; /* Typography 6: 15 / 22.5 */
+  letter-spacing: -0.01em;
+
+  & .app-side,
+  & .app-top,
+  & .app-header,
+  & .app-tabs {
+    border-color: transparent;
+  }
+  & .app-side {
+    background: var(--app-surface);
+  }
+  & .app-side__brand,
+  & .app-side__foot {
+    border-color: var(--app-line);
+  }
+  & .app-top {
+    background: var(--app-bg);
+  }
+  & .app-top__title {
+    font-size: 24px; /* sub Typography 5 */
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  & .app-top__back {
+    border: 0;
+    background: var(--app-surface);
+    height: 36px;
+  }
+  & .app-nav__item {
+    height: 44px;
+    font-size: 15px;
+  }
+  & .app-nav__item.is-active {
+    background: var(--app-sunken);
+    box-shadow: none;
+    color: var(--app-ink);
+    font-weight: 700;
+  }
+  & .app-tabs__item.is-active {
+    color: var(--app-ink);
+    font-weight: 700;
+  }
+  & .app-tabs__item.is-active::after {
+    background: var(--app-ink);
+  }
+  & .app-notice {
+    background: transparent;
+    border: 0;
+  }
+  & .app-card {
+    border: 0;
+    padding: 22px 24px; /* ListRow 가로 여백 24 */
+  }
+  & .app-card--flat {
+    background: var(--app-surface);
+  }
+  & .app-card--flush {
+    padding: 0;
+  }
+  & .app-card--flush > .app-card__head {
+    padding: 18px 24px 6px;
+    border: 0;
+  }
+  & .app-card__title {
+    font-size: 17px; /* Typography 5 */
+    font-weight: 700;
+  }
+  & .app-card__hint,
+  & .app-stat__label,
+  & .app-stat__desc {
+    font-size: 13px; /* Typography 7 */
+  }
+  & .app-stat__value {
+    font-size: 26px; /* Typography 2 */
+    font-weight: 700;
+  }
+  & .app-table-wrap {
+    border: 0;
+  }
+  & .app-table {
+    font-size: 15px;
+  }
+  & .app-table th {
+    background: transparent;
+    border-bottom: 0;
+    padding: 10px 24px 4px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+  & .app-table td {
+    padding: 12px 24px; /* ListRow medium: 세로 12 */
+    border-bottom: 1px solid var(--app-line);
+  }
+  & .app-person {
+    padding: 12px 0;
+  }
+  & .app-btn {
+    min-height: 40px;
+    padding: 0 16px;
+    border: 0;
+    background: var(--app-sunken); /* weak */
+    color: var(--app-muted);
+    font-size: 15px;
+    font-weight: 600;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+  }
+  & .app-btn:hover {
+    background: var(--app-line-strong);
+  }
+  & .app-btn:active {
+    transform: scale(0.97);
+  }
+  & .app-btn--primary {
+    background: var(--app-primary);
+    color: #fff;
+  }
+  & .app-btn--primary:hover {
+    background: #2272eb; /* blue600 */
+  }
+  & .app-btn--accent {
+    background: var(--app-primary-soft);
+    color: var(--app-primary-ink);
+  }
+  & .app-btn--accent:hover {
+    background: #c9e2ff; /* blue100 */
+  }
+  & .app-btn--warn {
+    background: var(--app-warn-soft);
+    color: var(--app-warn-ink);
+  }
+  & .app-btn--ghost {
+    background: transparent;
+  }
+  & .app-btn--sm {
+    min-height: 34px;
+    padding: 0 12px;
+    font-size: 13px;
+    border-radius: 10px;
+  }
+  & .app-btn--big {
+    min-height: 54px;
+    font-size: 17px;
+    border-radius: 16px;
+  }
+  & .app-input {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-color: transparent;
+    background: var(--app-sunken);
+    font-size: 15px;
+  }
+  & .app-input:focus-visible {
+    background: var(--app-surface);
+    border-color: var(--app-primary);
+    box-shadow: 0 0 0 3px rgba(49, 130, 246, 0.18);
+  }
+  & .app-field {
+    font-size: 13px;
+  }
+  & .app-seg {
+    border: 0;
+    background: var(--app-sunken);
+    padding: 3px;
+    border-radius: 12px;
+  }
+  & .app-seg__item {
+    border: 0;
+    border-radius: 9px;
+  }
+  & .app-seg__item[aria-checked="true"] {
+    background: var(--app-surface);
+    color: var(--app-ink);
+    box-shadow: 0 1px 3px rgba(2, 9, 19, 0.12);
+  }
+  & .app-chip {
+    border: 0;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 12px;
+    background: var(--app-sunken);
+  }
+  & .app-chip--demo,
+  & .app-chip--info {
+    background: var(--app-primary-soft);
+    color: var(--app-primary-ink);
+  }
+  & .app-chip--good {
+    background: var(--app-good-soft);
+    color: var(--app-good-ink);
+  }
+  & .app-chip--warn {
+    background: var(--app-warn-soft);
+    color: var(--app-warn-ink);
+  }
+  & .app-chip--caution {
+    background: var(--app-accent-soft);
+    color: var(--app-accent-ink);
+  }
+  & .app-note {
+    border: 0;
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 14px;
+    color: #7a4a00;
+  }
+  & .app-note--info {
+    color: var(--app-primary-ink);
+  }
+  & .app-meter {
+    height: 8px;
+  }
+  & .app-modal {
+    border: 0;
+    border-radius: 24px;
+    padding: 26px 24px;
+  }
+}
+
+/* ============================== 당근 (SEED Design) ============================== */
+html[data-skin="seed"] .mealo.mealo-app {
+  --app-bg: #f3f4f5; /* bg.layer-basement */
+  --app-surface: #ffffff; /* bg.layer-default */
+  --app-soft: #f7f8f9; /* bg.neutral-muted */
+  --app-sunken: #f3f4f5; /* bg.neutral-weak */
+  --app-line: #eff0f1; /* stroke.neutral-muted #00000010 을 흰 바탕에 올린 값 */
+  --app-line-strong: #dcdee2; /* stroke.neutral-weak #000f3323 을 흰 바탕에 올린 값 */
+  --app-ink: #1a1c20; /* fg.neutral */
+  --app-muted: #555d6d; /* fg.neutral-muted */
+  --app-faint: #6b7280; /* fg.neutral-subtle 는 #868b94: 작은 글자에서 대비가 모자라 한 단계 진하게 (정함) */
+  --app-primary: #ff6600; /* bg.brand-solid */
+  --app-primary-deep: #e14d00; /* pressed */
+  --app-primary-ink: #e14d00; /* fg.brand-contrast */
+  --app-primary-soft: #fff2ec; /* bg.brand-weak */
+  --app-dark: #2a3038; /* bg.neutral-solid */
+  --app-accent: #e9c647; /* bg.warning-solid-pressed */
+  --app-accent-ink: #9b7821; /* fg.warning */
+  --app-accent-soft: #fff7de;
+  --app-good: #079171;
+  --app-good-ink: #075445;
+  --app-good-soft: #edfaf6;
+  --app-warn: #fa342c;
+  --app-warn-ink: #ca1d13;
+  --app-warn-soft: #fdf0f0;
+  --app-info: #217cf9;
+  --app-info-ink: #0b4596;
+  --app-info-soft: #eff6ff;
+  --app-radius: 12px; /* (정함) */
+  --app-radius-sm: 8px; /* (정함) */
+  --chart-grid: #eff0f1;
+  --chart-text: #555d6d;
+  --chart-track: #eeeff1;
+  font-size: 14px; /* t4: 14 / 19 */
+  letter-spacing: 0;
+
+  & .app-side {
+    border-color: var(--app-line);
+  }
+  & .app-top {
+    background: var(--app-surface);
+  }
+  & .app-top__title {
+    font-size: 22px; /* t8 */
+    font-weight: 700;
+  }
+  & .app-nav__item {
+    height: 40px;
+    border-radius: 8px;
+  }
+  & .app-nav__item.is-active {
+    background: var(--app-sunken);
+    box-shadow: none;
+    color: var(--app-ink);
+    font-weight: 700;
+  }
+  & .app-tabs__item.is-active {
+    color: var(--app-ink);
+    font-weight: 700;
+  }
+  & .app-tabs__item.is-active::after {
+    background: var(--app-ink);
+  }
+  & .app-card {
+    border: 0;
+    padding: 18px 20px;
+  }
+  & .app-card--flush {
+    padding: 0;
+  }
+  & .app-card--flush > .app-card__head {
+    padding: 14px 20px;
+    border-color: var(--app-line);
+  }
+  & .app-card__title {
+    font-size: 16px; /* t5 */
+    font-weight: 700;
+  }
+  & .app-stat__value {
+    font-size: 26px; /* t10 */
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  & .app-table-wrap {
+    border: 0;
+  }
+  & .app-table th {
+    background: transparent;
+    padding: 12px 20px 8px;
+    font-size: 13px; /* t3 */
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--app-faint);
+    border-bottom-color: var(--app-line);
+  }
+  & .app-table td {
+    padding: 13px 20px;
+    border-bottom-color: #f4f5f6; /* stroke.neutral-subtle #0000000c */
+  }
+  & .app-btn {
+    min-height: 40px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 9999px; /* Action Button: 알약 */
+    background: var(--app-sunken); /* neutralWeak */
+    color: var(--app-ink);
+    font-size: 14px;
+    font-weight: 700;
+    transition: background-color 0.15s cubic-bezier(0.35, 0, 0.35, 1), transform 0.15s cubic-bezier(0.35, 0, 0.35, 1);
+  }
+  & .app-btn:hover {
+    background: #eeeff1; /* neutral-weak-pressed */
+  }
+  & .app-btn:active {
+    transform: scale(0.97);
+  }
+  & .app-btn--primary {
+    background: var(--app-primary);
+    color: #fff;
+  }
+  & .app-btn--primary:hover {
+    background: var(--app-primary-deep);
+  }
+  & .app-btn--accent {
+    background: var(--app-primary-soft);
+    color: var(--app-primary-ink);
+  }
+  & .app-btn--accent:hover {
+    background: #ffe8db; /* brand-weak-pressed */
+  }
+  & .app-btn--warn {
+    background: var(--app-warn-soft);
+    color: var(--app-warn-ink);
+  }
+  & .app-btn--ghost {
+    background: transparent;
+  }
+  & .app-btn--sm {
+    min-height: 32px; /* xsmall */
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  & .app-btn--big {
+    min-height: 52px;
+    font-size: 16px;
+    border-radius: 12px;
+  }
+  & .app-top__back {
+    border: 0;
+    border-radius: 9999px;
+    background: var(--app-sunken);
+  }
+  & .app-input {
+    min-height: 44px;
+    padding: 10px 14px;
+    border-color: var(--app-line-strong);
+    border-radius: 10px;
+    font-size: 15px;
+  }
+  & .app-input:focus-visible {
+    border-color: var(--app-ink);
+    box-shadow: 0 0 0 2px #5e98fe; /* stroke.focus-ring */
+  }
+  & .app-seg {
+    border-radius: 9999px;
+    border-color: var(--app-line-strong);
+  }
+  & .app-seg__item[aria-checked="true"] {
+    background: var(--app-dark);
+  }
+  & .app-switch[aria-checked="true"] .app-switch__track {
+    background: var(--app-primary);
+  }
+  & .app-chip {
+    border: 0;
+    border-radius: 9999px;
+    padding: 2px 9px;
+    font-weight: 700;
+    font-size: 12px;
+    background: var(--app-sunken);
+  }
+  & .app-chip--demo,
+  & .app-chip--info {
+    background: var(--app-info-soft);
+    color: var(--app-info-ink);
+  }
+  & .app-chip--good {
+    background: var(--app-good-soft);
+    color: var(--app-good-ink);
+  }
+  & .app-chip--warn {
+    background: var(--app-warn-soft);
+    color: var(--app-warn-ink);
+  }
+  & .app-chip--caution {
+    background: var(--app-accent-soft);
+    color: #4f3e1f; /* fg.warning-contrast */
+  }
+  & .app-note {
+    border: 0;
+    border-radius: 12px;
+    padding: 12px 14px;
+    color: #4f3e1f;
+  }
+  & .app-note--info {
+    background: var(--app-info-soft);
+    color: var(--app-info-ink);
+  }
+  & .app-meter > i {
+    background: var(--app-dark);
+  }
+  & .app-meter--warn > i {
+    background: var(--app-accent);
+  }
+  & .app-meter--low > i {
+    background: var(--app-warn);
+  }
+  & .app-modal {
+    border: 0;
+    border-radius: 20px;
+  }
+}
+
+/* ============================== 정부 KRDS ============================== */
+html[data-skin="krds"] .mealo.mealo-app {
+  --app-bg: #ffffff; /* background.white */
+  --app-surface: #ffffff;
+  --app-soft: #f4f5f6; /* surface.gray-subtler */
+  --app-sunken: #e6e8ea; /* surface.gray-subtle */
+  --app-line: #cdd1d5; /* border.gray-light */
+  --app-line-strong: #6d7882; /* gray50: 입력 테두리는 3:1 이상 */
+  --app-ink: #1e2124; /* text.basic */
+  --app-muted: #464c53; /* text.subtle */
+  --app-faint: #58616a; /* gray60 */
+  --app-primary: #256ef4; /* button.primary-fill */
+  --app-primary-deep: #0b50d0; /* hover */
+  --app-primary-ink: #0b50d0; /* text.primary */
+  --app-primary-soft: #ecf2fe; /* surface.primary-subtler */
+  --app-dark: #052561; /* primary80 */
+  --app-accent: #9e6a00; /* warning50 */
+  --app-accent-ink: #8a5c00; /* text.warning */
+  --app-accent-soft: #fff3db;
+  --app-good: #228738;
+  --app-good-ink: #267337;
+  --app-good-soft: #eaf6ec;
+  --app-warn: #de3412;
+  --app-warn-ink: #bd2c0f;
+  --app-warn-soft: #fdefec;
+  --app-info: #0b78cb;
+  --app-info-ink: #096ab3;
+  --app-info-soft: #e7f4fe;
+  --app-radius: 10px; /* Large: card */
+  --app-radius-sm: 6px; /* Medium: button, input */
+  --chart-grid: #e6e8ea;
+  --chart-text: #464c53;
+  --chart-track: #e6e8ea;
+  font-size: 15px; /* Body small 15 / 150% */
+  line-height: 1.5;
+  letter-spacing: 0;
+
+  & :focus-visible {
+    outline: 2px solid #256ef4;
+    outline-offset: 2px;
+  }
+  & .app-top__title {
+    font-size: 24px; /* Heading medium */
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+  & .app-top__sub {
+    font-size: 15px;
+  }
+  & .app-nav__item {
+    height: 44px;
+    font-size: 15px; /* Navigation depth-small */
+    font-weight: 400;
+    color: var(--app-ink);
+  }
+  & .app-nav__item.is-active {
+    background: var(--app-primary-soft);
+    box-shadow: none;
+    color: var(--app-primary-ink);
+    font-weight: 700;
+  }
+  & .app-card {
+    padding: 20px 24px;
+  }
+  & .app-card--flush {
+    padding: 0;
+  }
+  & .app-card--flush > .app-card__head {
+    padding: 14px 20px;
+  }
+  & .app-card__title {
+    font-size: 17px; /* Heading xsmall */
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+  & .app-card__hint,
+  & .app-stat__label,
+  & .app-stat__desc {
+    font-size: 13px; /* Body xsmall */
+    color: var(--app-muted);
+  }
+  & .app-stat__value {
+    font-size: 32px; /* Heading large */
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+  & .app-table {
+    font-size: 15px;
+  }
+  & .app-table-wrap {
+    border-radius: 0;
+    border-width: 0 0 1px;
+    border-top: 2px solid var(--app-ink); /* 관공서 표의 굵은 윗선 (정함) */
+  }
+  & .app-card--flush .app-table-wrap {
+    border-top: 0;
+  }
+  & .app-table th {
+    padding: 12px 16px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0;
+    color: var(--app-ink);
+  }
+  & .app-table td {
+    padding: 12px 16px;
+  }
+  & .app-btn {
+    min-height: 40px; /* (정함) */
+    padding: 0 16px;
+    border: 1px solid #58616a; /* button.tertiary-border */
+    background: var(--app-surface);
+    color: var(--app-ink);
+    font-size: 15px;
+    font-weight: 400;
+  }
+  & .app-btn:hover {
+    background: var(--app-soft);
+    border-color: #58616a;
+  }
+  & .app-btn--primary {
+    background: var(--app-primary);
+    border-color: var(--app-primary);
+    color: #fff;
+    font-weight: 700;
+  }
+  & .app-btn--primary:hover {
+    background: var(--app-primary-deep);
+    border-color: var(--app-primary-deep);
+  }
+  & .app-btn--primary:active {
+    background: #083891; /* pressed */
+  }
+  & .app-btn--accent {
+    background: var(--app-primary-soft); /* button.secondary-fill */
+    border-color: var(--app-primary);
+    color: var(--app-primary-ink);
+    font-weight: 700;
+  }
+  & .app-btn--accent:hover {
+    background: #d8e5fd;
+    border-color: var(--app-primary);
+  }
+  & .app-btn--warn {
+    border-color: var(--app-warn);
+    color: var(--app-warn-ink);
+  }
+  & .app-btn--ghost {
+    border-color: transparent;
+    background: transparent;
+  }
+  & .app-btn--sm {
+    min-height: 32px;
+    padding: 0 12px;
+    font-size: 13px;
+    border-radius: 4px;
+  }
+  & .app-btn--big {
+    min-height: 56px; /* (정함) */
+    font-size: 17px;
+    border-radius: 8px;
+  }
+  & .app-top__back {
+    border-color: #58616a;
+    height: 36px;
+    color: var(--app-ink);
+  }
+  & .app-input {
+    min-height: 44px;
+    padding: 8px 14px;
+    font-size: 15px;
+  }
+  & .app-input:focus-visible {
+    border-color: var(--app-primary);
+    box-shadow: 0 0 0 2px var(--app-primary);
+  }
+  & .app-field {
+    font-size: 15px;
+    color: var(--app-ink);
+  }
+  & .app-chip {
+    border-radius: 4px; /* Small: chip, tag */
+    padding: 2px 8px;
+    font-size: 13px;
+    border-color: var(--app-line);
+    color: var(--app-muted);
+  }
+  & .app-chip--demo,
+  & .app-chip--info {
+    border-color: #9ed2fa;
+    color: var(--app-info-ink);
+    background: var(--app-info-soft);
+  }
+  & .app-chip--good {
+    border-color: #a9dab4;
+  }
+  & .app-chip--warn {
+    border-color: #f7afa1;
+  }
+  & .app-chip--caution {
+    border-color: #ffc95c;
+  }
+  & .app-note {
+    border: 1px solid #ffc95c;
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 15px;
+    color: #422c00;
+  }
+  & .app-note--info {
+    border-color: #9ed2fa;
+    background: var(--app-info-soft);
+    color: #053961;
+  }
+  & .app-meter {
+    height: 8px;
+    border-radius: 2px; /* Xsmall: progress bar */
+  }
+  & .app-meter > i {
+    border-radius: 2px;
+  }
+  & .app-modal {
+    border-radius: 12px; /* Xlarge: dialog */
+    border-color: var(--app-line);
+  }
+}
+
+/* ============================== GitHub Primer ============================== */
+html[data-skin="primer"] .mealo.mealo-app {
+  --app-bg: #ffffff; /* bgColor-default */
+  --app-surface: #ffffff;
+  --app-soft: #f6f8fa; /* bgColor-muted */
+  --app-sunken: #eff2f5;
+  --app-line: #d1d9e0; /* borderColor-default */
+  --app-line-strong: #d1d9e0;
+  --app-ink: #1f2328; /* fgColor-default */
+  --app-muted: #59636e; /* fgColor-muted */
+  --app-faint: #59636e;
+  --app-primary: #0969da; /* fgColor-accent */
+  --app-primary-deep: #0757ba;
+  --app-primary-ink: #0969da;
+  --app-primary-soft: #ddf4ff; /* bgColor-accent-muted */
+  --app-dark: #25292e; /* bgColor-emphasis */
+  --app-accent: #9a6700; /* attention */
+  --app-accent-ink: #9a6700;
+  --app-accent-soft: #fff8c5;
+  --app-good: #1f883d;
+  --app-good-ink: #1a7f37;
+  --app-good-soft: #dafbe1;
+  --app-warn: #cf222e;
+  --app-warn-ink: #d1242f;
+  --app-warn-soft: #ffebe9;
+  --app-info: #0969da;
+  --app-info-ink: #0969da;
+  --app-info-soft: #ddf4ff;
+  --app-radius: 6px; /* (정함) */
+  --app-radius-sm: 6px; /* (정함) */
+  --chart-grid: #eff2f5;
+  --chart-text: #59636e;
+  --chart-track: #e6eaef;
+  font-size: 14px; /* body medium 14 / 1.5 */
+  letter-spacing: 0;
+
+  & .app-side {
+    background: var(--app-soft);
+  }
+  & .app-top__title {
+    font-size: 20px; /* title medium */
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+  & .app-nav__item {
+    height: 32px;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--app-ink);
+  }
+  & .app-nav__item.is-active {
+    background: #e6eaef; /* control-bgColor-active */
+    box-shadow: none;
+    color: var(--app-ink);
+    font-weight: 600;
+  }
+  & .app-tabs__item.is-active {
+    color: var(--app-ink);
+  }
+  & .app-tabs__item.is-active::after {
+    background: #fd8c73; /* GitHub 탭 밑줄의 관례 (정함) */
+  }
+  & .app-card {
+    padding: 16px;
+  }
+  & .app-card--flush {
+    padding: 0;
+  }
+  & .app-card--flush > .app-card__head {
+    padding: 8px 16px;
+    background: var(--app-soft);
+  }
+  & .app-card__title {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  & .app-stat__value {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+  & .app-table th {
+    letter-spacing: 0;
+    font-weight: 600;
+    color: var(--app-ink);
+  }
+  & .app-btn {
+    min-height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--app-line); /* button-default */
+    background: var(--app-soft);
+    color: #25292e;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 1px 1px 0 #1f23280d; /* shadow-resting-xsmall */
+  }
+  & .app-btn:hover {
+    background: var(--app-sunken);
+    border-color: var(--app-line);
+  }
+  & .app-btn:active {
+    background: #e6eaef;
+    transform: none;
+  }
+  & .app-btn--primary {
+    background: #1f883d; /* Primer 의 주 버튼은 초록 */
+    border-color: #1f883d;
+    color: #fff;
+  }
+  & .app-btn--primary:hover {
+    background: #1c8139;
+    border-color: #1c8139;
+  }
+  & .app-btn--primary:active {
+    background: #197935;
+  }
+  & .app-btn--accent {
+    background: var(--app-soft);
+    border-color: var(--app-line);
+    color: var(--app-primary); /* button-outline */
+  }
+  & .app-btn--accent:hover {
+    background: var(--app-primary);
+    border-color: var(--app-primary);
+    color: #fff;
+  }
+  & .app-btn--warn {
+    background: var(--app-soft);
+    border-color: var(--app-line);
+    color: var(--app-warn-ink); /* button-danger */
+  }
+  & .app-btn--warn:hover {
+    background: #cf222e;
+    border-color: #cf222e;
+    color: #fff;
+  }
+  & .app-btn--ghost {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+  }
+  & .app-btn--sm {
+    min-height: 28px;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+  & .app-btn--big {
+    min-height: 40px;
+    padding: 0 16px;
+    font-size: 14px;
+  }
+  & .app-top__back {
+    background: var(--app-soft);
+    border-color: var(--app-line);
+    color: var(--app-ink);
+  }
+  & .app-input {
+    min-height: 32px;
+    padding: 5px 12px;
+    font-size: 14px;
+    box-shadow: inset 0 1px 0 0 #1f23280a; /* shadow-inset */
+  }
+  & .app-input:focus-visible {
+    border-color: var(--app-primary);
+    box-shadow: 0 0 0 1px var(--app-primary);
+  }
+  & .app-field {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--app-ink);
+  }
+  & .app-seg__item[aria-checked="true"] {
+    background: var(--app-surface);
+    color: var(--app-ink);
+    box-shadow: inset 0 0 0 1px #818b98; /* control-borderColor-emphasis */
+  }
+  & .app-seg {
+    background: var(--app-sunken);
+  }
+  & .app-chip {
+    border-radius: 9999px; /* Label (정함) */
+    padding: 0 7px;
+    font-size: 12px;
+    background: transparent;
+    border-color: var(--app-line);
+    color: var(--app-muted);
+  }
+  & .app-chip--demo,
+  & .app-chip--info {
+    border-color: #54aeff66;
+    color: var(--app-primary);
+    background: transparent;
+  }
+  & .app-chip--good {
+    border-color: #4ac26b66;
+    color: var(--app-good-ink);
+    background: transparent;
+  }
+  & .app-chip--warn {
+    border-color: #ff818266;
+    color: var(--app-warn-ink);
+    background: transparent;
+  }
+  & .app-chip--caution {
+    border-color: #d4a72c66;
+    color: var(--app-accent-ink);
+    background: transparent;
+  }
+  & .app-note {
+    border: 1px solid #d4a72c66;
+    color: var(--app-ink);
+    padding: 12px 16px;
+  }
+  & .app-note--info {
+    border-color: #54aeff66;
+    color: var(--app-ink);
+  }
+  & .app-meter > i {
+    background: #1f883d;
+  }
+  & .app-meter--warn > i {
+    background: #9a6700;
+  }
+  & .app-meter--low > i {
+    background: #cf222e;
+  }
+  & .app-modal {
+    border-radius: 12px;
+    box-shadow: 0 0 0 1px #d1d9e000, 0 8px 16px -4px #25292e14, 0 4px 32px -4px #25292e14, 0 24px 48px -12px #25292e14, 0 48px 96px -24px #25292e14; /* shadow-floating-medium */
+  }
+}
+
+/* ---------- 스킨 고르기 (시험용 막대) ---------- */
+.app-skin {
+  position: fixed;
+  left: 50%;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 3000;
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: #15181d;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+  font: 600 12.5px/1 "Pretendard Variable", Pretendard, system-ui, sans-serif;
+}
+.app-skin button {
+  height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #c9ced6;
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.app-skin button:hover {
+  color: #fff;
+}
+.app-skin button[aria-pressed="true"] {
+  background: #fff;
+  color: #15181d;
+}
+.app-skin button:focus-visible {
+  outline: 2px solid #8ab4ff;
+  outline-offset: 1px;
+}
+@media print {
+  .app-skin {
+    display: none;
+  }
+}

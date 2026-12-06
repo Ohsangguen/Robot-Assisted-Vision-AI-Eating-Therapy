@@ -1,0 +1,276 @@
+.section {
+  --trust-pad: 16px;
+  padding: 48px 0;
+  background: #fff;
+  overflow: hidden;
+}
+
+.intro {
+  padding-inline: 16px;
+  text-align: center;
+}
+
+.title {
+  font-size: 32px;
+  line-height: 38px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--mealo-ink-89);
+  max-width: 320px;
+  margin-inline: auto;
+}
+
+.titleAccent {
+  display: block;
+  color: var(--mealo-trust-accent);
+}
+
+.lede {
+  margin: 20px auto 0;
+  max-width: 343px;
+  font-size: 16px;
+  line-height: 20.4px;
+  letter-spacing: 0.41px;
+  color: var(--mealo-ink-44);
+}
+
+/* padding gives the reveal slide / hover lift room inside the track's overflow clip */
+.track {
+  margin-top: 16px;
+  margin-bottom: -32px;
+  padding-block: 32px;
+}
+
+.card {
+  width: 300px;
+}
+
+.hero {
+  position: relative;
+  width: 300px;
+  height: 170px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--t-res-card, linear-gradient(rgb(242, 237, 229) 37.45%, rgb(117, 75, 61) 414.86%));
+}
+
+.photo {
+  object-fit: cover;
+  object-position: left bottom;
+}
+
+.meta {
+  position: absolute;
+  left: 160px;
+  top: 24px;
+  width: 120px;
+}
+
+.role {
+  font-size: 12px;
+  line-height: 1.3;
+  font-weight: 500;
+  color: #000;
+}
+
+.specialties {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.specialty {
+  padding-left: 10px;
+  border-left: 1px solid var(--mealo-trust-accent);
+  font-size: 11px;
+  line-height: 1.23;
+  font-weight: 500;
+  color: var(--mealo-ink-54);
+}
+
+.name {
+  margin-top: 20px;
+  font-size: 14px;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--mealo-ink-89);
+}
+
+.bio {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.303;
+  color: var(--mealo-ink-65);
+}
+
+@media (min-width: 768px) {
+  .section {
+    --trust-pad: 41px;
+    padding: 80px 0;
+  }
+
+  .title {
+    font-size: 57px;
+    line-height: 64px;
+    font-weight: 500;
+    max-width: none;
+  }
+
+  .lede {
+    margin-top: 24px;
+    max-width: 452px;
+    font-size: 19px;
+    line-height: 23.69px;
+  }
+
+  .track {
+    margin-top: 40px;
+  }
+
+  .role {
+    font-size: 13px;
+  }
+
+  .name {
+    font-size: 16px;
+  }
+
+  .bio {
+    font-size: 13px;
+    line-height: 16.94px;
+  }
+}
+
+/* ---------- motion ---------- */
+.photo {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  .card:hover .photo {
+    transform: scale(1.05);
+  }
+}
+
+/* ---------- card visuals in the reference's portrait slot ---------- */
+.photo {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 150px;
+  height: 100%;
+}
+.photo[data-kind="portrait"] {
+  left: 6px;
+  width: 140px;
+  height: 158px;
+  object-fit: contain;
+  object-position: left bottom;
+}
+.photo[data-kind="scene"] {
+  width: 144px;
+  -webkit-mask-image: linear-gradient(90deg, #000 78%, transparent);
+  mask-image: linear-gradient(90deg, #000 78%, transparent);
+}
+.logoTile {
+  position: absolute;
+  left: 24px;
+  top: 29px;
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  border-radius: 16px;
+  background: #fff;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.logoTile img {
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+}
+.badge {
+  position: absolute;
+  left: 24px;
+  top: 29px;
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 0 0 1px var(--t-res-badge-ring, rgba(196, 138, 102, 0.5));
+  color: var(--mealo-trust-accent);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  .card:hover .logoTile,
+  .card:hover .badge {
+    transform: scale(1.05);
+  }
+}
+
+/* ---------- wide screens: the cards share the full row, so nothing is left empty beside them ---------- */
+@media (min-width: 1024px) {
+  .section {
+    container-type: inline-size;
+  }
+  .card,
+  .hero {
+    width: clamp(300px, calc((100cqw - 2 * var(--trust-pad) - (var(--cards, 4) - 1) * 20px) / var(--cards, 4)), 600px);
+  }
+  .hero {
+    height: auto;
+    aspect-ratio: 300 / 170;
+    border-radius: 20px;
+  }
+  .meta {
+    left: 53%;
+    top: 15%;
+    right: 6%;
+    width: auto;
+  }
+  .role {
+    font-size: 16px;
+  }
+  .specialties {
+    margin-top: 16px;
+    gap: 9px;
+  }
+  .specialty {
+    padding-left: 12px;
+    font-size: 14px;
+  }
+  .name {
+    margin-top: 24px;
+    font-size: 19px;
+  }
+  .bio {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .photo[data-kind="scene"] {
+    width: 48%;
+  }
+  .logoTile,
+  .badge {
+    left: 8%;
+    top: 0;
+    bottom: 0;
+    margin-block: auto;
+    width: 37%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .logoTile img {
+    width: 75%;
+    height: 75%;
+  }
+  .badge svg {
+    width: 46%;
+    height: 46%;
+  }
+}

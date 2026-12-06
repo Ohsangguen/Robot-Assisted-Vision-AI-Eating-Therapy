@@ -1,0 +1,175 @@
+.hint {
+  margin-bottom: 12px;
+}
+
+/* 리포트: 가운데에 놓인 문서 한 장 */
+.report {
+  display: grid;
+  gap: 22px;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 32px 36px;
+  background: var(--app-surface);
+  border: 1px solid var(--app-line);
+  border-radius: var(--app-radius);
+}
+.report > section {
+  min-width: 0;
+}
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--app-ink);
+}
+.name {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+}
+.period {
+  text-align: right;
+}
+.h3 {
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--app-line);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--app-primary);
+}
+.cap {
+  margin-bottom: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--app-faint);
+}
+.findings {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+  list-style: disc;
+}
+.lowChew {
+  margin-top: 10px;
+  font-size: 13.5px;
+}
+.memo {
+  white-space: pre-wrap;
+  font-size: 13.5px;
+}
+.foot {
+  padding-top: 12px;
+  border-top: 1px solid var(--app-line);
+}
+
+@media (max-width: 1024px) {
+  .report {
+    padding: 20px 16px;
+  }
+}
+@media (max-width: 740px) {
+  .period {
+    text-align: left;
+  }
+}
+
+/* 인쇄: 틀(윗줄·탭·제목 줄)은 app.css 가 숨긴다. 여기서는 A4 한 장짜리 문서 꼴로 다듬는다. */
+@media print {
+  @page {
+    size: A4;
+    margin: 11mm 13mm;
+  }
+  .report {
+    gap: 10px;
+    max-width: none;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    font-size: 11.5px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .report > section {
+    break-inside: avoid;
+  }
+  .report :global(.app-card) {
+    padding: 6px 10px;
+  }
+  .report :global(.app-stat__value) {
+    font-size: 18px;
+  }
+  .report :global(.app-stat__label),
+  .report :global(.app-stat__desc) {
+    font-size: 10.5px;
+  }
+  .report :global(.app-g4.app-keep2) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .report :global(.app-g2) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .report :global(.app-mt) {
+    margin-top: 8px;
+  }
+  .report :global(.app-stack--tight) {
+    gap: 5px;
+  }
+  .report :global(.app-bar-row),
+  .report :global(.app-small) {
+    font-size: 11px;
+  }
+  .report :global(.app-chart__tip) {
+    display: none;
+  }
+  .report :global(.app-chart svg) {
+    max-height: 114px;
+  }
+  .report :global(.app-chart) {
+    gap: 3px;
+  }
+  .report :global(.app-legend) {
+    font-size: 10.5px;
+  }
+  .head {
+    padding-bottom: 8px;
+  }
+  .name {
+    font-size: 18px;
+  }
+  .h3 {
+    font-size: 12.5px;
+    margin-bottom: 6px;
+    padding-bottom: 4px;
+  }
+  .cap {
+    font-size: 10.5px;
+    margin-bottom: 3px;
+  }
+  .findings {
+    font-size: 11.5px;
+    gap: 2px;
+  }
+  .lowChew,
+  .memo {
+    font-size: 11.5px;
+    margin-top: 6px;
+  }
+  .memo {
+    margin-top: 0;
+  }
+  .foot {
+    padding-top: 8px;
+  }
+  .period {
+    text-align: right;
+  }
+}

@@ -1,0 +1,181 @@
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--mealo-nav-h, 48px);
+  padding: 0 4px 0 16px;
+  /* The nav occupies its own 48px slot above the hero, so paint the hero cream here
+     while the page is at the top; it turns white once stuck. */
+  background: var(--mealo-top-bg, var(--mealo-cream, rgb(244, 241, 230)));
+  transition: background-color 200ms ease;
+}
+
+.navScrolled {
+  background: #fff;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.links {
+  display: none;
+  align-items: center;
+  gap: 2px;
+  margin-right: 8px;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 48px;
+  color: rgba(0, 0, 0, 0.89);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  transition: background-color 0.3s ease;
+}
+
+.linkCurrent {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.caret {
+  transition: transform 0.25s ease;
+}
+.caretOpen {
+  transform: rotate(180deg);
+}
+
+.dropdown {
+  position: relative;
+}
+
+.panel {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 268px;
+  padding-top: 8px;
+  transform: translate(-50%, -6px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+}
+.panelOpen {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.panelList {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.panelLink {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  transition: background-color 0.3s ease;
+}
+.panelLinkCurrent {
+  background: rgba(0, 0, 0, 0.04);
+}
+.panelLabel {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: rgba(0, 0, 0, 0.89);
+}
+.panelDesc {
+  font-size: 13px;
+  line-height: 1.3;
+  color: rgba(0, 0, 0, 0.54);
+}
+
+.login {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 48px;
+  background: var(--t-nav-login-bg, #fff);
+  color: var(--t-nav-login-fg, #000);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.menuBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: rgba(0, 0, 0, 0.89);
+  transition: background-color 0.3s ease;
+}
+
+@media (min-width: 1024px) {
+  .links {
+    display: flex;
+  }
+}
+
+@media (hover: hover) {
+  .link:hover,
+  .panelLink:hover {
+    background: rgba(0, 0, 0, 0.05);
+  }
+  .login:hover {
+    background: var(--t-nav-login-hover, rgb(244, 241, 230));
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  }
+  .menuBtn:hover {
+    background: rgba(0, 0, 0, 0.05);
+  }
+}
+.menuBtn:active {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.lang {
+  margin-right: 6px;
+}
+
+/* the English app pill is longer: on narrow phones the switch lives in the drawer only */
+@media (max-width: 479px) {
+  .nav[data-locale="en"] .lang {
+    display: none;
+  }
+}

@@ -1,0 +1,49 @@
+.text {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--app-muted);
+}
+.text b {
+  color: var(--app-ink);
+  font-weight: 600;
+}
+.stage {
+  margin-top: 12px;
+  border-radius: var(--app-radius-sm);
+  background: var(--app-dark);
+  height: 180px;
+  overflow: hidden;
+}
+.figure {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.caption {
+  margin: 6px 0 0;
+}
+.code {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--app-line);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-soft);
+  overflow: auto;
+  font-family: var(--font-mealo-mono);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--app-muted);
+}
+.switch {
+  margin-top: 12px;
+}
+.gap {
+  margin: 10px 0 0;
+}
+.file {
+  max-width: 320px;
+}
+.confirm {
+  margin: 0;
+  color: var(--app-muted);
+}

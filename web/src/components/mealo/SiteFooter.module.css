@@ -1,0 +1,511 @@
+.footer {
+  --fg-dim: var(--t-footer-dim, rgba(255, 255, 255, 0.51));
+  --tile: rgba(255, 255, 255, 0.12);
+  position: relative;
+  padding: 60px 0 40px;
+  background: var(--t-footer-bg, #000);
+  color: #fff;
+  overflow: hidden;
+}
+
+/* Desktop grid: cols measured at x177 / 610 / 893 / 1099 on a 1440 canvas */
+.inner {
+  padding: 0 14px 0 60px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 433fr 283fr 206fr 312fr;
+  width: min(100%, 1234px);
+  margin-left: auto;
+}
+
+.col {
+  min-width: 0;
+  padding-top: 16px;
+}
+
+/* ---- Column A: app promo ---- */
+.colA {
+  padding-top: 0;
+}
+
+.appCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 300px;
+  max-width: 100%;
+  padding: 14px 0 0;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.08);
+  text-align: center;
+  overflow: hidden;
+}
+
+.footer .appKicker {
+  font-size: 16px;
+  line-height: 1.3;
+  letter-spacing: 0.0225em;
+}
+
+.footer .appTitle {
+  margin-top: 8px;
+  font-size: 43px;
+  line-height: 47px;
+  font-weight: 400;
+  letter-spacing: -0.43px;
+}
+
+.qrCard {
+  display: flex;
+  align-items: center;
+  width: 178px;
+  margin-top: 16px;
+  padding: 4px;
+  border-radius: 8px;
+  background: var(--tile);
+}
+
+.footer .qrCaption {
+  flex: 1;
+  padding: 0 8px;
+  font-size: 13px;
+  line-height: 1.3;
+  font-weight: 500;
+}
+
+.qr {
+  display: block;
+  flex-shrink: 0;
+  width: 76px;
+  height: 76px;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.footer .appPlatforms {
+  margin-top: 16px;
+  font-size: 12px;
+  line-height: 1.3;
+  font-weight: 300;
+}
+
+.phone {
+  display: block;
+  width: 300px;
+  max-width: 100%;
+  height: auto;
+  margin-top: 24px;
+}
+
+/* ---- Link groups ---- */
+.group + .group {
+  margin-top: 32px;
+}
+
+.footer .heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: 0.0225em;
+  color: var(--fg-dim);
+  text-align: left;
+}
+
+.chev {
+  display: none;
+}
+
+.links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer .link {
+  display: block;
+  padding: 6.75px 0;
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+
+.groupMd .link {
+  padding: 7.25px 0;
+  font-size: 16px;
+}
+
+.sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.2;
+  color: var(--fg-dim);
+}
+
+/* ---- Social / hers ---- */
+.social {
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.socialBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.11);
+  transition: background-color 200ms ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+.hersCard {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 312px;
+  max-width: 100%;
+  height: 74px;
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--tile);
+}
+
+.hersThumb {
+  flex-shrink: 0;
+  border-radius: 8px;
+}
+
+.hersText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hersCaption {
+  font-size: 14px;
+  line-height: 1.2;
+  color: var(--fg-dim);
+}
+
+/* ---- Bottom row: seal + legal ---- */
+.bottom {
+  display: grid;
+  grid-template-columns: 564fr 670fr;
+  width: min(100%, 1234px);
+  margin: 32px 0 0 auto;
+}
+
+.seal {
+  display: inline-block;
+  width: 101px;
+}
+
+.sealImg {
+  display: block;
+  width: 101px;
+  height: auto;
+}
+
+.legalBlock {
+  max-width: 617px;
+}
+
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 16px;
+  row-gap: 12px;
+  font-size: 12px;
+  line-height: 24px;
+}
+
+.footer .legalLink {
+  font-size: 12px;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+
+.footer .copyright {
+  margin-top: 22px;
+  font-size: 12px;
+  line-height: 16.8px;
+}
+
+/* ---- Giant decorative wordmark ---- */
+.wordmarkWrap {
+  padding: 60px 66px 0;
+}
+
+.wordmark {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 404 / 139;
+}
+
+/* ---- Tablet ---- */
+@media (max-width: 1099px) and (min-width: 740px) {
+  .inner {
+    padding: 0 32px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 24px;
+    width: 100%;
+  }
+
+  .colA {
+    grid-column: 1 / -1;
+    margin-bottom: 40px;
+  }
+
+  .bottom {
+    grid-template-columns: 140px 1fr;
+    width: 100%;
+  }
+
+  .wordmarkWrap {
+    padding: 60px 32px 0;
+  }
+}
+
+/* ---- Mobile: single column, accordion link groups ---- */
+@media (max-width: 739px) {
+  .footer {
+    padding: 0 0 110px;
+  }
+
+  .inner {
+    padding: 0 26px;
+  }
+
+  .grid {
+    display: block;
+    width: 100%;
+  }
+
+  .col {
+    padding-top: 0;
+  }
+
+  .appCard {
+    width: 100%;
+    margin-bottom: 96px;
+  }
+
+  .footer .appKicker {
+    font-size: 14px;
+    line-height: 18px;
+  }
+
+  .footer .appTitle {
+    margin-top: 9px;
+    font-size: 25px;
+    line-height: 29px;
+    letter-spacing: -0.25px;
+  }
+
+  .footer .appPlatforms {
+    margin-top: 14px;
+  }
+
+  .phone {
+    width: 100%;
+  }
+
+  .group + .group {
+    margin-top: 0;
+  }
+
+  .footer .heading {
+    height: 66px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 14px;
+    color: #fff;
+  }
+
+  .chev {
+    display: block;
+    flex-shrink: 0;
+    transition: transform 200ms ease;
+  }
+
+  .group[data-open="true"] .chev {
+    transform: rotate(180deg);
+  }
+
+  .links {
+    display: none;
+    padding: 8px 0 16px;
+  }
+
+  .group[data-open="true"] .links {
+    display: block;
+  }
+
+  .footer .link,
+  .groupMd .link {
+    padding: 6.5px 0;
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .social {
+    margin-top: 24px;
+  }
+
+  .hersCard {
+    margin: 24px auto 0;
+  }
+
+  .bottom {
+    display: block;
+    width: 100%;
+    margin-top: 24px;
+  }
+
+  .legalBlock {
+    margin-top: 29px;
+    max-width: none;
+  }
+
+  .legal {
+    row-gap: 16px;
+  }
+
+  .footer .copyright {
+    margin-top: 20px;
+  }
+
+  .wordmarkWrap {
+    padding: 70px 26px 0;
+  }
+}
+
+/* ---------- motion ---------- */
+.footer .link,
+.footer .legalLink {
+  transition: color 200ms ease;
+  text-underline-offset: 4px;
+}
+.hersCard,
+.footer .heading {
+  transition: background-color 0.3s ease;
+}
+@media (hover: hover) {
+  .footer .link:hover,
+  .footer .legalLink:hover {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: underline;
+  }
+  .socialBtn:hover {
+    background: rgba(255, 255, 255, 0.22);
+    transform: scale(1.05);
+  }
+  .hersCard:hover {
+    background: rgba(255, 255, 255, 0.18);
+  }
+  .footer button.heading:hover {
+    background: rgba(255, 255, 255, 0.04);
+  }
+}
+.socialBtn:active {
+  transform: scale(0.97);
+}
+
+/* ---- Mealo substitutions in the reference slots ---- */
+.qrLink {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 76px;
+  height: 76px;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--t-footer-btn-fg, #000);
+}
+
+.robot {
+  --robot-eye: var(--t-footer-eye);
+  --robot-led-a: var(--t-footer-eye);
+  display: block;
+  width: 260px;
+  max-width: 86%;
+  height: auto;
+  margin: 28px auto 22px;
+}
+
+span.hersThumb {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: var(--t-thumb-bg, rgb(244, 241, 230));
+  overflow: hidden;
+}
+
+.hersName {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.sealMark {
+  display: grid;
+  place-items: center;
+  width: 101px;
+  height: 109px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.footer .notices {
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 16.8px;
+  color: var(--fg-dim);
+}
+
+.wordmark text {
+  font-family: var(--font-mealo);
+  font-weight: 800;
+  fill: rgba(255, 255, 255, 0.17);
+}
+.robot {
+  filter: drop-shadow(0 0 36px rgba(255, 255, 255, 0.16));
+}
+
+/* language switch in the legal row; pulled left so its first label lines up with the links */
+.lang {
+  margin-left: -7px;
+}
+.lang > * {
+  height: 24px;
+}
+
+/* real renders in the app card and the small link thumb */
+.robot[data-shot] {
+  width: 230px;
+  filter: drop-shadow(0 22px 26px rgba(0, 0, 0, 0.4)) drop-shadow(0 0 36px rgba(255, 255, 255, 0.14));
+}
+.thumbImg[data-shot] {
+  width: 32px;
+  height: auto;
+  filter: none;
+}

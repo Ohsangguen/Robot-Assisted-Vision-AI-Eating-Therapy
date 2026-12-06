@@ -1,0 +1,364 @@
+/* 틀. 넓은 화면: 왼쪽 메뉴 + 본문(제목 줄에 스위치·소개 링크). 좁은 화면(1024px 이하): 윗줄 + 가로 탭 + 알림 줄 */
+
+.app-shell {
+  min-height: 100dvh;
+}
+.app-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100dvh;
+}
+.app-side,
+.app-top .app-top__tools {
+  display: none;
+}
+.app-header {
+  background: var(--app-surface);
+  border-bottom: 1px solid var(--app-line);
+}
+.app-header__in,
+.app-tabs__in,
+.app-notice__in {
+  width: 100%;
+  max-width: var(--app-page-w);
+  margin: 0 auto;
+  padding: 0 var(--app-gutter);
+}
+.app-header__in {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+}
+.app-brand {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+.app-brand__tag {
+  padding-left: 12px;
+  border-left: 1px solid var(--app-line);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--app-ink);
+  white-space: nowrap;
+}
+.app-tools {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.app-header__tools {
+  margin-left: auto;
+}
+.app-site-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--app-muted);
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .app-site-link:hover {
+    color: var(--app-primary);
+  }
+}
+
+.app-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--app-surface);
+  border-bottom: 1px solid var(--app-line);
+}
+.app-tabs__in {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.app-tabs__in::-webkit-scrollbar {
+  display: none;
+}
+.app-tabs__item {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--app-faint);
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+.app-tabs__item:first-child {
+  margin-left: -14px;
+}
+.app-tabs__item::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: -1px;
+  height: 2px;
+  background: transparent;
+}
+@media (hover: hover) {
+  .app-tabs__item:hover {
+    color: var(--app-ink);
+  }
+}
+.app-tabs__item.is-active {
+  color: var(--app-primary);
+  font-weight: 600;
+}
+.app-tabs__item.is-active::after {
+  background: var(--app-primary);
+}
+.mealo-app .app-tabs__item:focus-visible {
+  outline-offset: -3px;
+}
+
+.app-notice {
+  background: var(--app-soft);
+  border-bottom: 1px solid var(--app-line);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--app-faint);
+}
+.app-notice__in {
+  display: flex;
+  align-items: center;
+  gap: 4px 10px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.app-main {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  max-width: var(--app-page-w);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+.app-top {
+  display: flex;
+  align-items: center;
+  gap: 10px 12px;
+  flex-wrap: wrap;
+  padding: 20px var(--app-gutter) 14px;
+}
+.app-top__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 10px 0 6px;
+  border: 1px solid var(--app-line-strong);
+  border-radius: var(--app-radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--app-muted);
+  background: var(--app-surface);
+}
+@media (hover: hover) {
+  .app-top__back:hover {
+    background: var(--app-soft);
+    color: var(--app-ink);
+  }
+}
+.app-top__heading {
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 2px 10px;
+  flex-wrap: wrap;
+}
+.app-top__title {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+.app-top__sub {
+  color: var(--app-faint);
+  font-size: 13px;
+}
+.app-top__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+.app-page {
+  flex: 1;
+  width: 100%;
+  padding: 0 var(--app-gutter) 48px;
+}
+
+@media (max-width: 740px) {
+  .app-header__in {
+    min-height: 48px;
+  }
+  .app-header__tools {
+    gap: 12px;
+  }
+  .app-header__tools .app-switch__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+  .app-tabs__item {
+    height: 42px;
+    padding: 0 12px;
+  }
+  .app-tabs__item:first-child {
+    margin-left: -12px;
+  }
+  .app-tabs__item::after {
+    left: 12px;
+    right: 12px;
+  }
+  .app-top {
+    padding-top: 16px;
+    padding-bottom: 12px;
+  }
+  .app-top__title {
+    font-size: 18px;
+  }
+  .app-page {
+    padding-bottom: 32px;
+  }
+}
+
+/* ---------- 넓은 화면: 왼쪽 메뉴 ---------- */
+@media (min-width: 1025px) {
+  .app-shell {
+    display: grid;
+    grid-template-columns: 224px minmax(0, 1fr);
+  }
+  /* 관리사용 틀 안의 것만 숨긴다(보호자용은 넓은 화면에서도 탭을 쓴다) */
+  .app-body > .app-header,
+  .app-body > .app-tabs,
+  .app-body > .app-notice {
+    display: none;
+  }
+  .app-side {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    background: var(--app-surface);
+    border-right: 1px solid var(--app-line);
+  }
+  .app-side__brand {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 56px;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--app-line);
+  }
+  .app-nav {
+    display: grid;
+    gap: 2px;
+    padding: 12px 8px;
+  }
+  .app-nav__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: var(--app-radius-sm);
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--app-muted);
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .app-nav__item svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+  }
+  .app-nav__item.is-active {
+    background: var(--app-primary-soft);
+    box-shadow: inset 3px 0 0 var(--app-primary);
+    color: var(--app-primary);
+    font-weight: 600;
+  }
+  .mealo-app .app-nav__item:focus-visible {
+    outline-offset: -2px;
+  }
+  .app-side__foot {
+    margin-top: auto;
+    display: grid;
+    gap: 6px;
+    justify-items: start;
+    padding: 14px 16px 16px;
+    border-top: 1px solid var(--app-line);
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--app-faint);
+  }
+  .app-main {
+    max-width: none;
+    margin: 0;
+  }
+  .app-top {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    min-height: 56px;
+    padding: 9px var(--app-gutter);
+    background: var(--app-surface);
+    border-bottom: 1px solid var(--app-line);
+  }
+  .app-top .app-top__tools {
+    display: flex;
+    margin-left: auto;
+    padding-left: 16px;
+    border-left: 1px solid var(--app-line);
+  }
+  .app-top .app-top__actions + .app-top__tools {
+    margin-left: 4px;
+  }
+  .app-page {
+    max-width: var(--app-page-w);
+    padding-top: 20px;
+  }
+}
+@media (min-width: 1025px) and (hover: hover) {
+  .app-nav__item:not(.is-active):hover {
+    background: var(--app-soft);
+    color: var(--app-ink);
+  }
+}
+
+/* ---------- 폰에 설치한 앱(홈 화면에 추가): 노치와 홈 막대를 피한다 ---------- */
+.mealo-app {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+.app-header {
+  padding-top: env(safe-area-inset-top);
+}
+.app-page {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 48px);
+}

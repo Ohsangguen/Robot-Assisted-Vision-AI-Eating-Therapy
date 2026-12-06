@@ -1,0 +1,782 @@
+/* ---------- tones: every colour of the section comes from these ---------- */
+/* Fallbacks are the classic (reference) look; the blue theme sets the --t-rd-* values in theme-blue.css. */
+.wl {
+  --rd-bg: var(--t-rd-bg, var(--mealo-wl-bg));
+  --rd-ink: var(--t-rd-ink, #fff);
+  --rd-accent: var(--t-rd-accent, var(--mealo-wl-accent));
+  --rd-beam: var(--t-rd-beam,
+    linear-gradient(
+      122deg,
+      rgba(69, 52, 33, 0) 24%,
+      rgba(150, 112, 74, 0.55) 38%,
+      rgba(214, 178, 138, 0.78) 49%,
+      rgba(168, 126, 84, 0.6) 58%,
+      rgba(69, 52, 33, 0) 74%
+    ),
+    radial-gradient(60% 50% at 50% 0%, rgba(40, 28, 16, 0.55), rgba(40, 28, 16, 0) 100%));
+  --rd-bubble-a-bg: var(--t-rd-bubble-a-bg, var(--mealo-wl-accent));
+  --rd-bubble-a-fg: var(--t-rd-bubble-a-fg, var(--mealo-wl-accent-ink));
+  --rd-bubble-b-bg: var(--t-rd-bubble-b-bg, rgba(255, 255, 255, 0.14));
+  --rd-bubble-b-ring: var(--t-rd-bubble-b-ring, rgba(255, 255, 255, 0.22));
+  --rd-bubble-b-fg: var(--t-rd-bubble-b-fg, #fff);
+  --rd-pill-bg: var(--t-rd-pill-bg, var(--mealo-wl-accent));
+  --rd-pill-fg: var(--t-rd-pill-fg, var(--mealo-wl-accent-ink));
+  --rd-card-bg: var(--t-rd-card-bg, linear-gradient(rgb(220, 167, 115), rgb(188, 135, 83)));
+  --rd-card-ring: var(--t-rd-card-ring, none);
+  --rd-card-ink: var(--t-rd-card-ink, #fff);
+  --rd-card-note: var(--t-rd-card-note, rgba(255, 255, 255, 0.9));
+  --rd-chip-bg: var(--t-rd-chip-bg, var(--mealo-wl-accent));
+  --rd-chip-fg: var(--t-rd-chip-fg, #000);
+  --rd-card-bubble-bg: var(--t-rd-card-bubble-bg, #fff);
+  --rd-card-bubble-fg: var(--t-rd-card-bubble-fg, var(--mealo-wl-accent-ink));
+  --rd-disc: var(--t-rd-disc, rgba(255, 255, 255, 0.66));
+  --rd-app-bg: var(--t-rd-app-bg,
+    radial-gradient(70% 90% at 62% 58%, rgb(132, 98, 62) 0%, rgba(132, 98, 62, 0) 70%),
+    linear-gradient(100deg, rgb(38, 27, 16) 0%, rgb(58, 42, 25) 55%, rgb(34, 24, 14) 100%));
+  --rd-app-pill-bg: var(--t-rd-app-pill-bg, var(--mealo-wl-accent));
+  --rd-app-pill-fg: var(--t-rd-app-pill-fg, var(--mealo-wl-accent-ink));
+  --rd-app-caption: var(--t-rd-app-caption, rgba(255, 255, 255, 0.66));
+  --rd-device-shadow: var(--t-rd-device-shadow, 0 40px 80px rgba(0, 0, 0, 0.45));
+  --rd-scale-bg: var(--t-rd-scale-bg,
+    radial-gradient(46% 60% at 50% 66%, rgb(232, 190, 140) 0%, rgba(232, 190, 140, 0) 100%),
+    linear-gradient(rgb(206, 154, 100), rgb(188, 135, 83)));
+  --rd-scale-ring: var(--t-rd-scale-ring, none);
+  --rd-scale-ink: var(--t-rd-scale-ink, #fff);
+  --rd-scale-dim: var(--t-rd-scale-dim, rgba(255, 255, 255, 0.8));
+  --rd-scale-label: var(--t-rd-scale-label, rgba(255, 255, 255, 0.7));
+  --rd-scale-num: var(--t-rd-scale-num, #fff);
+  --rd-scale-unit: var(--t-rd-scale-unit, rgba(255, 255, 255, 0.5));
+  --rd-scale-dot: var(--t-rd-scale-dot, #a6fb89);
+}
+
+.wl {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--mealo-radius);
+  background: var(--rd-bg);
+  color: var(--rd-ink);
+  padding-bottom: 93px;
+}
+
+/* content column: 1068px centered on desktop, 32px gutters below */
+.inner {
+  padding-inline: max(32px, calc((100% - var(--mealo-container)) / 2));
+}
+
+/* ---------- top scene (light beam + robot + headline + CTA) ---------- */
+.scene {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 0 78px;
+}
+
+/* stands in for the source's sunlit background clip */
+.beam {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1482px;
+  height: 1174px;
+  transform: translateX(-50%);
+  background: var(--rd-beam);
+  -webkit-mask-image: linear-gradient(#000 62%, transparent 96%);
+  mask-image: linear-gradient(#000 62%, transparent 96%);
+  filter: blur(24px);
+  pointer-events: none;
+}
+
+.stage {
+  position: relative;
+  width: 640px;
+  max-width: 100%;
+  margin-top: 40px;
+  pointer-events: none;
+}
+
+/* usage film with chapters (film/UsageFilm) */
+.sim {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin-top: 46px;
+}
+
+.stageRobot {
+  width: 100%;
+}
+
+.bubble {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 44px;
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.bubbleA {
+  left: -6%;
+  top: 30%;
+  background: var(--rd-bubble-a-bg);
+  color: var(--rd-bubble-a-fg);
+  transform: rotate(-8deg);
+}
+
+.bubbleB {
+  right: -8%;
+  top: 6%;
+  background: var(--rd-bubble-b-bg);
+  box-shadow: inset 0 0 0 1px var(--rd-bubble-b-ring);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  color: var(--rd-bubble-b-fg);
+  transform: rotate(6deg);
+}
+
+.sceneHeading,
+.sceneText,
+.sceneCta {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.sceneHeading {
+  font-size: 57px;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--rd-ink);
+}
+
+.sceneHeadingAccent {
+  display: block;
+  color: var(--rd-accent);
+}
+
+.sceneText {
+  width: 540px;
+  max-width: calc(100% - 40px);
+  margin-top: 58px;
+  font-size: 33px;
+  line-height: 1.194;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.sceneTextAccent {
+  color: var(--rd-accent);
+}
+
+.sceneCta {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+}
+
+/* ---------- benefit card carousel ---------- */
+.lineupHeading {
+  font-size: 28px;
+  line-height: 1.225;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--rd-ink);
+}
+
+.track {
+  margin-top: 31px;
+}
+
+.item {
+  flex: none;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 320px;
+  height: 389px;
+  padding: 14px;
+  border-radius: var(--mealo-radius);
+  background: var(--rd-card-bg);
+  box-shadow: var(--rd-card-ring);
+  color: var(--rd-card-ink);
+  overflow: hidden;
+}
+
+.card .cardChip {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  height: auto;
+  padding: 4px 10px;
+  background: var(--rd-chip-bg);
+  color: var(--rd-chip-fg);
+}
+
+.cardArt {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  margin: 16px auto 0;
+}
+
+.cardImg {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 210px;
+  transform: translateY(-50%);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cardBubble {
+  position: absolute;
+  right: -38px;
+  top: 4px;
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 30px 30px 30px 6px;
+  background: var(--rd-card-bubble-bg);
+  color: var(--rd-card-bubble-fg);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .card:hover .cardImg {
+    transform: translateY(-50%) scale(1.05);
+  }
+  .wl .pill:hover {
+    transform: translateY(-1px);
+  }
+  .wl .pill:active {
+    transform: translateY(-1px) scale(0.98);
+  }
+}
+
+.cardTitle {
+  margin-top: 7px;
+  min-height: 63px;
+  font-size: 28px;
+  line-height: 1.225;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--rd-card-ink);
+}
+
+.cardPrice {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.403;
+  letter-spacing: -0.005em;
+  color: var(--rd-card-note);
+}
+
+.cardName {
+  margin-top: 6px;
+  font-size: 16px;
+  line-height: 1.375;
+  letter-spacing: -0.005em;
+}
+
+/* ---------- small print ---------- */
+.wl .disc,
+.wl .discBottom {
+  color: var(--rd-disc);
+}
+
+.wl .disc {
+  margin-top: 24px;
+  padding-inline: 16px;
+}
+
+.wl .discBottom {
+  margin-top: 11px;
+  padding-inline: 16px;
+}
+
+/* ---------- tiles ---------- */
+.tile {
+  position: relative;
+  width: min(1100px, 100% - 16px);
+  margin-inline: auto;
+  border-radius: var(--mealo-radius);
+  overflow: hidden;
+  color: var(--rd-tile-ink, #fff);
+  isolation: isolate;
+}
+
+.tileApp {
+  height: 480px;
+  margin-top: 65px;
+  --rd-pill-bg: var(--rd-app-pill-bg);
+  --rd-pill-fg: var(--rd-app-pill-fg);
+  background: var(--rd-app-bg);
+}
+
+.tileScale {
+  height: 527px;
+  margin-top: 14px;
+  --rd-tile-ink: var(--rd-scale-ink);
+  background: var(--rd-scale-bg);
+  box-shadow: var(--rd-scale-ring);
+}
+
+/* upright screen that plays the demo recording, rising from the tile's bottom edge */
+.device {
+  position: absolute;
+  z-index: 0;
+  right: 40px;
+  bottom: -30px;
+  width: 690px;
+  aspect-ratio: 5 / 3;
+  padding: 9px;
+  border-radius: 30px;
+  background: #0b0b0c;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.22),
+    var(--rd-device-shadow);
+}
+
+.deviceClip {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 22px;
+  object-fit: cover;
+}
+
+.tileCaption {
+  position: absolute;
+  z-index: 1;
+  left: 40px;
+  bottom: 28px;
+  font-size: 13px;
+  line-height: 1.403;
+  color: var(--rd-app-caption);
+}
+
+.scaleRobot {
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  right: 0;
+  bottom: -168px;
+  width: 520px;
+  margin-inline: auto;
+}
+
+.tileCopy {
+  position: relative;
+  z-index: 1;
+  padding: 33px 40px 0;
+}
+
+.tileScale .tileCopy {
+  padding-top: 27px;
+}
+
+.tileHeading,
+.tileText {
+  max-width: 266px;
+}
+
+.tileHeading {
+  font-size: 33px;
+  line-height: 1.194;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: inherit;
+}
+
+.tileText {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.375;
+  letter-spacing: -0.005em;
+}
+
+.tileTextDim {
+  color: var(--rd-scale-dim);
+}
+
+.tileCta {
+  position: absolute;
+  z-index: 1;
+  right: 40px;
+  top: 33px;
+}
+
+.tileScale .tileCta {
+  top: 27px;
+}
+
+/* ---------- odometer ---------- */
+.odometer {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  top: 78px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.readout {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  font-size: 75px;
+  line-height: 0.96;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--rd-scale-num);
+  white-space: nowrap;
+}
+
+.digit {
+  display: inline-block;
+  width: 0.6em;
+  height: 0.96em;
+  overflow: hidden;
+  text-align: center;
+}
+
+.strip {
+  display: flex;
+  flex-direction: column;
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.strip > span {
+  display: block;
+  height: 0.96em;
+}
+
+.unit {
+  margin-left: 0.08em;
+  color: var(--rd-scale-unit);
+}
+
+.delta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 19px;
+  line-height: 1.363;
+  letter-spacing: -0.005em;
+  color: var(--rd-scale-label);
+}
+
+.deltaDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--rd-scale-dot);
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1024px) {
+  .device {
+    right: 24px;
+    width: 500px;
+  }
+}
+
+@media (max-width: 740px) {
+  .wl {
+    padding-bottom: 80px;
+  }
+
+  .scene {
+    padding: 18px 0 56px;
+  }
+
+  .beam {
+    left: 0;
+    width: 100%;
+    height: 687px;
+    transform: none;
+  }
+
+  .stage {
+    width: 310px;
+    margin-top: 28px;
+  }
+
+  .sim {
+    margin-top: 26px;
+  }
+
+  .bubble {
+    height: 32px;
+    padding: 0 14px;
+    font-size: 14px;
+  }
+
+  .bubbleA {
+    left: -2%;
+    top: 34%;
+  }
+
+  .bubbleB {
+    right: -4%;
+    top: -4%;
+  }
+
+  .sceneHeading {
+    padding-inline: 20px;
+    font-size: 32px;
+    line-height: 1.18;
+  }
+
+  .sceneText {
+    width: min(335px, 100% - 40px);
+    margin-top: 36px;
+    font-size: 22px;
+    line-height: 1.264;
+  }
+
+  .sceneCta {
+    margin-top: 22px;
+  }
+
+  .wl .pill {
+    height: 44px;
+    font-size: 14px;
+  }
+
+  .lineupHeading {
+    font-size: 20px;
+    line-height: 1.275;
+  }
+
+  .track {
+    margin-top: 20px;
+  }
+
+  .card {
+    width: 260px;
+    height: 316px;
+  }
+
+  .cardArt {
+    width: 165px;
+    height: 165px;
+    margin-top: 12px;
+  }
+
+  .cardImg {
+    width: 165px;
+  }
+
+  .cardBubble {
+    right: -34px;
+    height: 26px;
+    font-size: 12px;
+  }
+
+  .cardTitle {
+    margin-top: 18px;
+    min-height: 47px;
+    font-size: 20px;
+    line-height: 1.275;
+  }
+
+  .cardPrice {
+    font-size: 12px;
+    line-height: 1.4125;
+  }
+
+  .cardName {
+    font-size: 14px;
+    line-height: 1.393;
+  }
+
+  .wl .disc,
+  .wl .discBottom {
+    max-width: 340px;
+    font-size: 12px;
+    line-height: 1.4125;
+    letter-spacing: 0;
+  }
+
+  .tileApp {
+    height: 481px;
+    margin-top: 56px;
+  }
+
+  .tileScale {
+    height: 481px;
+    margin-top: 14px;
+  }
+
+  .device {
+    left: 24px;
+    right: 24px;
+    bottom: -30px;
+    width: auto;
+    padding: 7px;
+    border-radius: 24px;
+  }
+
+  .deviceClip {
+    border-radius: 18px;
+  }
+
+  .tileCaption {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    padding: 12px 24px 0;
+    font-size: 12px;
+  }
+
+  .scaleRobot {
+    bottom: -96px;
+    width: 290px;
+  }
+
+  .tileCopy {
+    padding: 32px 24px 0;
+  }
+
+  .tileScale .tileCopy {
+    padding-top: 30px;
+  }
+
+  .tileHeading,
+  .tileText {
+    max-width: none;
+  }
+
+  .tileHeading {
+    font-size: 22px;
+    line-height: 1.264;
+  }
+
+  .tileText {
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.393;
+  }
+
+  .tileCta {
+    position: static;
+    display: flex;
+    margin-top: 14px;
+  }
+
+  .odometer {
+    top: 221px;
+  }
+
+  .readout {
+    font-size: 50px;
+  }
+
+  .delta {
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 1.4125;
+  }
+}
+
+/* ---------- real imagery ---------- */
+/* top scene: the big render overflows the 640px stage on both sides */
+.stageRobot[data-shot="cut"] {
+  width: 128%;
+  margin: 24px -14% 0;
+  filter: drop-shadow(0 46px 44px rgba(22, 44, 84, 0.26));
+}
+
+/* benefit cards: cut-outs keep their own proportions, photo panels fill the card width */
+.cardImg[data-shot] {
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.cardImg[data-shot="cut"] {
+  width: auto;
+  max-width: 250px;
+  max-height: 196px;
+  filter: drop-shadow(0 14px 16px rgba(10, 18, 34, 0.2));
+}
+.cardImg[data-shot="photo"] {
+  width: 292px;
+  height: 196px;
+  border-radius: 16px;
+}
+@media (hover: hover) {
+  .card:hover .cardImg[data-shot] {
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+}
+
+.scaleRobot[data-shot="cut"] {
+  bottom: -34px;
+  width: 372px;
+  filter: drop-shadow(0 -6px 40px rgba(255, 255, 255, 0.5));
+}
+
+@media (max-width: 740px) {
+  .cardImg[data-shot="cut"] {
+    max-width: 200px;
+    max-height: 156px;
+  }
+  .cardImg[data-shot="photo"] {
+    width: 232px;
+    height: 156px;
+  }
+  .scaleRobot[data-shot="cut"] {
+    bottom: -24px;
+    width: 250px;
+  }
+}
+
+/* award line under the headline number */
+.award {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 10px 20px 10px 14px;
+  border-radius: 999px;
+  color: var(--rd-tile-ink, currentColor);
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 22%, transparent);
+}
+.awardText {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  line-height: 1.25;
+}
+.awardKicker {
+  font-size: 13px;
+  opacity: 0.78;
+}
+.awardTitle {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+@media (max-width: 739px) {
+  .award { margin-top: 14px; padding: 8px 16px 8px 12px; }
+  .awardKicker { font-size: 12px; }
+  .awardTitle { font-size: 16px; }
+}

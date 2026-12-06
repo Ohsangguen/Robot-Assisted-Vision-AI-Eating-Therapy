@@ -1,0 +1,97 @@
+/* Three step rows. Geometry is authored at desktop size (card 1131 wide) and scaled down as a unit
+   on mobile, as on the source, so the rows keep their proportions. */
+
+.group {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+.scale {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1131px;
+  height: 500px;
+  transform: translateX(-50%) scale(0.386);
+  transform-origin: top center;
+}
+.pills {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  top: 188px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 36px;
+  padding-right: 30px;
+  border-radius: 999px;
+  background: var(--t-how-step-bg, rgba(255, 255, 255, 0.12));
+  box-shadow: inset 0 0 0 1px var(--t-how-step-ring, rgba(255, 255, 255, 0.1));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--t-how-step-fg, rgba(255, 255, 255, 0.92));
+  font-weight: 300;
+  letter-spacing: -0.03em;
+}
+.pill1 {
+  width: 468px;
+  height: 75px;
+  font-size: 40px;
+}
+.pill2 {
+  width: 508px;
+  height: 90px;
+  margin-top: 5px;
+  font-size: 46px;
+}
+.pill3 {
+  width: 558px;
+  height: 100px;
+  margin-top: 14px;
+  font-size: 52px;
+}
+.pill .label {
+  line-height: 1;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  white-space: nowrap;
+}
+.iconSlot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  height: 0.9em;
+}
+.icon {
+  width: 0.82em;
+  height: 0.82em;
+}
+.iconSlot .iconRobot {
+  width: 1.3em;
+}
+
+@media (min-width: 1024px) {
+  .scale {
+    transform: translateX(-50%);
+  }
+}
+.iconSlot .iconRobot[data-shot] {
+  width: 1.25em;
+  height: auto;
+  filter: none;
+}
