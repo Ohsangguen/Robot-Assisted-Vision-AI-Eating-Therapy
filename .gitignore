@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# MediaPipe 모델 — realtime/download_models.py 로 받는다
+realtime/*.task
+
+# 실행 로그 · 디버그 그림 (얼굴이 찍힌 스냅샷이 들어가므로 올리지 않는다)
+realtime/rt_*.csv
+realtime/rt_*_console.txt
+realtime/rt_debug*/
+realtime/rt_test*/
+
+# 학습 산출물 · 원본 영상
+models/model_trained.pt
+*.mp4
+*.mov
+
+# 비공개 — 모델·학습 코드·대상자 자료는 올리지 않는다
+models/
+*.pt
+*.pth
+*.ipynb
+simulation/jaw_sim.py
+simulation/pinn_train.py
+simulation/train.py
+sessions/
+mealo-sessions/
