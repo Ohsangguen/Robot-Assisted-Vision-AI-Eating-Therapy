@@ -79,10 +79,7 @@ $$
 
 ## 앱과 보호자 웹
 
-<p align="center">
-<img src="web/public/media/img/mealo-front.png" width="360" alt="Mealo 로봇">
-<img src="web/public/media/img/app-today.png" width="440" alt="보호자 웹 오늘 화면">
-</p>
+<p align="center"><img src="docs/img/mealo_landing.jpg" width="820" alt="Mealo 랜딩 페이지"></p>
 
 | | 내용 | 코드 |
 |---|---|---|
