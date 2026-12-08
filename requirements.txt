@@ -6,3 +6,9 @@ opencv-python
 mediapipe>=0.10.14
 transformers>=4.40
 pillow
+psutil
+sounddevice
+pyttsx3
+ultralytics
+imageio
+websockets

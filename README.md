@@ -18,35 +18,11 @@
 
 ---
 
-지적장애인에게 식사는 질식·흡인이 가장 자주 일어나는 순간이다(거주시설 성인의 69.7%가 섭식·연하 문제, 질식 사망 위험은 일반 인구의 5.3배). 그런데 충분히 씹었는지는 보호자의 눈으로 짐작할 수밖에 없고, 삼킬 수 있는 상태를 좌우하는 **씹는 힘**은 교합력계나 근전도처럼 몸에 붙이는 장비로만 잴 수 있다.
+지적장애인에게 식사는 질식 위험이 가장 큰 순간이지만 충분히 씹었는지는 보호자의 눈으로만 판단한다. 이 연구는 폰 카메라 하나로 저작 횟수와 저작력을 읽는 비부착 시스템을 제안한다. 얼굴 랜드마크로 턱 벌림 θ(t)를 재고 하악 동역학과 Hill 근육 모델을 담은 물리정보 신경망(PINN)이 저작마다의 교합력을 추정한다. 이 값과 음식 경도·한 입 부피로 개인별 목표 저작 횟수를 정하고 화면 캐릭터와 소리로 안내한다. 시뮬레이션 기준 저작별 힘 정확도 83%와 한 입 단위 순위상관 0.90을 얻었고, 실제 식사 영상에서 같은 저작을 다시 추론한 재현성은 0.92~0.97이었다. 저작 횟수는 오프라인 분석과 98~99% 일치했고 1회 추론은 34 ms다.
 
-이 연구는 카메라가 보는 **턱의 움직임**에서 그 움직임을 만든 **힘**을 거꾸로 푼다. 하악 동역학과 Hill 근육 모델을 아는 신경망이 턱 벌림 θ(t)만 보고 저작마다 교합력 F̂를 낸다. 폰은 테이블 위 로봇 팔에 얹혀 식사 내내 얼굴을 따라가고, 대상자는 스스로 먹으며 화면 속 캐릭터의 안내를 받는다.
+**논문** 오상근, 가현욱, "맞춤형 섭식행동 치료를 위한 로봇 보조 비전 AI 시스템," 한국재활복지공학회 제20회 정기학술대회 (RESKO 2026). [PDF](materials/paper/RESKO2026_paper.pdf)
 
 <p align="center"><img src="docs/img/final_poster_preview.jpg" width="720" alt="SBI 기말 포스터"></p>
-
-## 주요 결과
-
-| 항목 | 결과 |
-|---|---|
-| 저작마다의 힘 정확도 (v0.4.3) | **83%** |
-| 한 입 단위 힘 순위 | **ρ 0.90** |
-| 실제 식사 영상 재현성 | **0.92~0.97** (같은 저작을 다시 추론했을 때) |
-| 확실한 저작 포착 | **36 / 38** (앱, 30 fps) |
-| 저작 횟수 — 실시간 vs 오프라인 | **99%** (죽) · **98%** (대창) |
-| 1회 분석 시간 | **34 ms** (창 추론, CPU) |
-
-> 힘 수치는 시뮬레이션 정답 대비 값이다. 실제 교합력과의 직접 비교는 다음 단계다.
-
-## 발표 · 논문 · 포스터
-
-| 자료 | 파일 |
-|---|---|
-| RESKO 2026 한국재활복지공학회 제20회 정기학술대회 논문 | [`materials/paper/RESKO2026_paper.pdf`](materials/paper/RESKO2026_paper.pdf) |
-| RESKO 2026 발표 자료 (본 발표 + 부록) | [`materials/presentation/RESKO2026_presentation.pdf`](materials/presentation/RESKO2026_presentation.pdf) |
-| 사회혁신 프로젝트 기말 포스터 (수식 포함) | [`materials/poster/SBI_final_poster.jpg`](materials/poster/SBI_final_poster.jpg) |
-| 사회혁신 프로젝트 중간 포스터 | [`materials/poster/SBI_midterm_poster.pdf`](materials/poster/SBI_midterm_poster.pdf) |
-| 저작력 PINN 연구 경과 v0.1–v0.4 | [`materials/presentation/PINN_progress_v01-v04.pdf`](materials/presentation/PINN_progress_v01-v04.pdf) |
-| 로봇 홍보 영상 | [Releases](../../releases) |
 
 ## 시스템
 
@@ -89,6 +65,19 @@ $$
 | 측정 앱 | 웹캠으로 저작·투입을 세고 한 입마다 안내. 연구자 화면과 대상자 얼굴 화면 | [`app/`](app) |
 | 보호자 웹 | 식사 설정, 이용자별 기록, 리포트 (가상 데이터) + 소개 사이트 | [`web/`](web) |
 
+## 주요 결과
+
+| 항목 | 결과 |
+|---|---|
+| 저작마다의 힘 정확도 (v0.4.3) | **83%** |
+| 한 입 단위 힘 순위 | **ρ 0.90** |
+| 실제 식사 영상 재현성 | **0.92~0.97** (같은 저작을 다시 추론했을 때) |
+| 확실한 저작 포착 | **36 / 38** (앱, 30 fps) |
+| 저작 횟수 — 실시간 vs 오프라인 | **99%** (죽) · **98%** (대창) |
+| 1회 분석 시간 | **34 ms** (창 추론, CPU) |
+
+> 힘 수치는 시뮬레이션 정답 대비 값이다. 실제 교합력과의 직접 비교는 다음 단계다.
+
 ## 연구 경과
 
 | 판 | 핵심 | 문서 |
@@ -129,6 +118,17 @@ cd ../simulation
 python extract_theta.py meal.mp4              # 내 영상 → θ(t) (60 fps npy)
 python real_stats.py                          # 실제 영상 저작 운동 통계
 ```
+
+## 발표 · 논문 · 포스터
+
+| 자료 | 파일 |
+|---|---|
+| RESKO 2026 한국재활복지공학회 제20회 정기학술대회 논문 | [`materials/paper/RESKO2026_paper.pdf`](materials/paper/RESKO2026_paper.pdf) |
+| RESKO 2026 발표 자료 (본 발표 + 부록) | [`materials/presentation/RESKO2026_presentation.pdf`](materials/presentation/RESKO2026_presentation.pdf) |
+| 사회혁신 프로젝트 기말 포스터 (수식 포함) | [`materials/poster/SBI_final_poster.jpg`](materials/poster/SBI_final_poster.jpg) |
+| 사회혁신 프로젝트 중간 포스터 | [`materials/poster/SBI_midterm_poster.pdf`](materials/poster/SBI_midterm_poster.pdf) |
+| 저작력 PINN 연구 경과 v0.1–v0.4 | [`materials/presentation/PINN_progress_v01-v04.pdf`](materials/presentation/PINN_progress_v01-v04.pdf) |
+| 로봇 홍보 영상 | [Releases](../../releases) |
 
 ## 저장소 구조
 
